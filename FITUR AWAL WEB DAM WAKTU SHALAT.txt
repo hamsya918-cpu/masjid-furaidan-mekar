@@ -1,0 +1,177 @@
+Fitur Lengkap Digital Signage Masjid
+1. Tampilan Dashboard Informasi Masjid
+Layar utama menampilkan berbagai informasi penting dalam satu tampilan, seperti:
+Logo dan nama masjid.
+Alamat masjid.
+Jam digital dengan tampilan besar.
+Tanggal Masehi.
+Tanggal Hijriah.
+Jadwal sholat harian.
+Hitung mundur menuju waktu sholat berikutnya.
+Area konten foto, video, dan informasi.
+Panel informasi tambahan.
+Teks berjalan di bagian bawah layar.
+
+2. Jadwal Sholat Otomatis
+Jadwal sholat dapat ditampilkan berdasarkan lokasi masjid yang dikonfigurasi.
+Tersedia informasi:
+Subuh.
+Terbit.
+Dzuhur.
+Ashar.
+Maghrib.
+Isya.
+Pengaturan lokasi dapat menggunakan tautan Google Maps atau nama kota. Koordinat lokasi digunakan untuk mengambil jadwal sholat harian.
+Tersedia juga pengaturan koreksi waktu dalam satuan menit untuk menyesuaikan jadwal dengan kebutuhan masjid.
+
+3. Hitung Mundur Menuju Waktu Sholat
+Jamaah dapat melihat waktu yang tersisa sebelum memasuki waktu sholat berikutnya.
+Informasi hitung mundur diperbarui mengikuti jam digital, sehingga tampilan tidak perlu diganti secara manual setiap kali waktu berubah.
+
+4. Mode Adzan, Iqomah, dan Sholat
+Aplikasi memiliki mode tampilan khusus ketika memasuki waktu sholat.
+Fitur ini mencakup:
+Pemberitahuan ketika waktu sholat masuk.
+Tampilan jam berkedip saat mode adzan.
+Pengaturan durasi mode adzan.
+Hitung mundur waktu iqomah.
+Mode tampilan selama sholat berlangsung.
+Pengaturan durasi sholat.
+Pengaturan durasi khusus untuk sholat Jumat.
+Isyarat bunyi singkat pada perubahan mode tertentu.
+Durasi adzan, iqomah, dan mode sholat dapat disesuaikan melalui pengaturan aplikasi.
+
+5. Slide Foto Kegiatan Masjid
+Tampilkan foto kegiatan masjid secara bergantian, misalnya:
+Kegiatan kajian.
+Pengajian rutin.
+Kegiatan Ramadan.
+Santunan anak yatim.
+Kerja bakti.
+Kegiatan sosial dan kemasyarakatan.
+Setiap foto dapat dilengkapi judul atau keterangan. Durasi pergantian slide juga bisa diatur.
+
+6. Video YouTube
+Tampilkan video YouTube langsung pada area konten utama layar.
+Bisa digunakan untuk menampilkan:
+Video kajian.
+Ceramah agama.
+Video dokumentasi kegiatan.
+Konten edukasi Islam.
+Pengaturan video menyediakan judul dan durasi tampil. Tersedia juga pengaturan apakah suara video diaktifkan atau tidak.
+
+7. Ayat Al-Qur'an dan Hadits
+Tampilkan kutipan ayat Al-Qur'an atau hadits lengkap dengan sumbernya.
+Informasi ini akan berganti secara otomatis sehingga layar masjid bisa menampilkan pesan pengingat dan informasi keislaman kepada jamaah.
+
+8. Informasi Rekening Infaq
+Tampilkan informasi rekening donasi atau infaq masjid, meliputi:
+Nama bank.
+Nomor rekening.
+Nama pemilik rekening atau penerima.
+Judul informasi rekening.
+Informasi dapat disesuaikan dengan rekening resmi milik masjid.
+
+9. Tampilan QRIS Donasi
+Aplikasi mendukung penampilan gambar QRIS pada panel informasi.
+Jamaah dapat melihat QRIS yang ditampilkan pada layar untuk memudahkan akses pembayaran donasi atau infaq melalui aplikasi pembayaran yang mendukung QRIS.
+
+10. Program Donasi Masjid
+Tampilkan informasi program penggalangan dana secara khusus.
+Setiap program dapat memuat:
+Nama program.
+Nama bank.
+Nomor rekening.
+Atas nama penerima.
+Gambar QRIS.
+Contohnya program santunan anak yatim, pembangunan masjid, renovasi fasilitas, atau kegiatan sosial.
+
+11. Informasi Kas Masjid
+Tampilkan ringkasan pemasukan dan pengeluaran kas masjid pada layar.
+Data dapat diisi berdasarkan keterangan dan nominal, misalnya:
+Saldo awal.
+Infaq Jumat.
+Pembelian perlengkapan.
+Pembayaran listrik.
+Pengeluaran operasional lainnya.
+Aplikasi akan menghitung saldo berdasarkan data kas yang dimasukkan dan menampilkan ringkasannya.
+
+12. Informasi Petugas Jumat
+Tampilkan daftar petugas Jumat agar jamaah mengetahui siapa yang bertugas.
+Informasi yang dapat dimasukkan:
+Khatib.
+Imam.
+Muadzin.
+Nama petugas lainnya.
+Tanggal petugas juga dapat ditentukan melalui pengaturan.
+
+13. Agenda Kegiatan Masjid
+Tampilkan agenda kegiatan yang akan dilaksanakan, lengkap dengan:
+Hari dan jam.
+Nama kegiatan.
+Nama pengisi atau pemateri.
+Tanggal pelaksanaan.
+Contohnya kajian Subuh, pengajian rutin, kegiatan Yasin dan Tahlil, atau agenda masjid lainnya.
+
+14. Pengumuman dan Informasi Jamaah
+Tampilkan informasi atau pengumuman khusus yang perlu diketahui jamaah.
+Setiap pengumuman dapat berisi judul, isi pesan, tanggal, dan waktu. Cocok untuk menyampaikan informasi kerja bakti, jadwal kegiatan, atau pemberitahuan dari pengurus masjid.
+
+15. Teks Berjalan
+Bagian bawah layar menyediakan teks berjalan untuk menyampaikan pesan singkat secara berulang.
+Contoh informasi:
+Mohon luruskan dan rapatkan shaf.
+Harap senyapkan telepon genggam di dalam masjid.
+Jagalah kebersihan masjid.
+Mari makmurkan masjid dengan sholat berjamaah.
+Kamu bisa membuat kalimat sendiri dan mengubah desain teks berjalan sesuai tampilan yang diinginkan.
+
+Pengaturan Tampilan yang Bisa Disesuaikan
+Salah satu fitur menarik dari template ini adalah pengaturan desain layar. Kamu tidak harus menggunakan tampilan bawaan terus-menerus karena tersedia beberapa pilihan:
+Tema latar: Senja, Malam, Zamrud, Marun, Pagi, Putih, dan Foto Sendiri.
+Jenis font: Lexend, Poppins, Plus Jakarta Sans, Nunito, Montserrat, Inter, Rubik, Oswald, dan Merriweather.
+Warna utama: Hijau, biru, marun, ungu, cokelat, dan hitam.
+Tata letak jadwal: Di bawah, di atas, atau di samping.
+Posisi informasi: Kanan atau kiri.
+Desain teks berjalan: Bilah warna, putih, dengan label, garis, atau emas.
+Durasi pergantian slide: Bisa diatur sesuai kebutuhan.
+Tersedia pula pengaturan logo masjid dan foto latar sendiri agar tampilan lebih sesuai dengan identitas masjid.
+
+Panel Pengaturan dan Login Admin
+Pengelolaan informasi dilakukan melalui panel pengaturan yang dilengkapi akses administrator.
+Fitur pengelolaan meliputi:
+Membuat akun admin pertama.
+Login menggunakan username dan password.
+Mengubah akun administrator.
+Mengatur identitas dan alamat masjid.
+Mengatur lokasi dan jadwal sholat.
+Mengelola konten foto dan video.
+Mengelola rekening, QRIS, dan program donasi.
+Memperbarui agenda, kas, petugas, serta pengumuman.
+Menyimpan perubahan pengaturan.
+Dengan demikian, pengurus dapat mengelola isi layar tanpa harus mengubah seluruh kode HTML setiap kali ada informasi baru.
+
+Integrasi Database Google Sheets
+Template mendukung penyimpanan dan pengambilan data melalui Google Sheets dengan bantuan Google Apps Script Web App.
+Data pengaturan dan konten dapat disimpan di database sehingga perubahan yang disimpan dapat digunakan oleh layar yang terhubung ke database tersebut.
+URL Web App Google Apps Script perlu dimasukkan pada bagian konfigurasi template. Pengaturan awal database juga perlu disiapkan sebelum fitur penyimpanan terpusat digunakan.
+Tampilan untuk TV dan Monitor
+Desain aplikasi menggunakan ukuran dasar 1920 × 1080 piksel dengan rasio 16:9.
+Tampilan disesuaikan agar mengikuti ukuran layar yang digunakan, dengan beberapa keunggulan:
+Jam digital berukuran besar.
+Jadwal sholat mudah dibaca.
+Informasi tersusun dalam beberapa area.
+Foto dan video tampil pada area konten utama.
+Panel informasi memiliki ruang tersendiri.
+Konten berganti otomatis.
+Tersedia tombol layar penuh (fullscreen).
+Cocok digunakan pada TV LED, Smart TV, monitor komputer, maupun layar display masjid yang menjalankan browser.
+
+Cocok Digunakan Untuk
+Masjid.
+Mushola.
+Masjid perkantoran.
+Masjid sekolah atau pesantren.
+Masjid lingkungan perumahan.
+Lembaga dan komunitas Islam.
+Template Blogger Digital Signage Masjid membantu pengurus menghadirkan pusat informasi digital yang lebih tertata, mulai dari jadwal sholat, pengumuman, kegiatan, hingga informasi kas dan donasi dalam satu layar.

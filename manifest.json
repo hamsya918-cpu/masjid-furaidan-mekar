@@ -1,0 +1,19 @@
+{
+  "name": "Digital Signage Masjid — Offline & Online",
+  "short_name": "Layar Masjid",
+  "description": "Tampilan waktu sholat, adzan, iqomah, dan informasi masjid yang dapat berjalan penuh secara offline maupun online.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
