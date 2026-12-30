@@ -12522,8 +12522,33 @@
       usb: "Tethering USB (Tanpa Barcode Wi-Fi)"
     };
     let qrZoomState = { tab: "admin", idx: 0, useDetected: false };
+    function getCurrentPageUrl(wantAdmin) {
+      if (!/^https?:$/i.test(location.protocol)) return "";
+      try {
+        const u = new URL(location.href);
+        u.hash = "";
+        if (wantAdmin) u.searchParams.set("admin", "1");
+        else u.searchParams.delete("admin");
+        return u.toString();
+      } catch (e) {
+        return location.origin + location.pathname + (wantAdmin ? "?admin=1" : "");
+      }
+    }
     function loadLanCustomUrl() {
-      try { return String(localStorage.getItem(LAN_CUSTOM_URL_KEY) || "").trim(); } catch (e) { return ""; }
+      try {
+        const val = String(localStorage.getItem(LAN_CUSTOM_URL_KEY) || "").trim();
+        if (!val) return "";
+        // Pulihkan otomatis bila sebelumnya tersimpan URL root tanpa nama folder (mis. GitHub Pages 404)
+        const p = location.pathname || "/";
+        if (/^https?:$/i.test(location.protocol) && p !== "/" && p !== "/index.html") {
+          const brokenRoot = location.origin + "/index.html";
+          if (val === brokenRoot || val === brokenRoot + "?admin=1") {
+            localStorage.removeItem(LAN_CUSTOM_URL_KEY);
+            return "";
+          }
+        }
+        return val;
+      } catch (e) { return ""; }
     }
     let lanCustomUrl = loadLanCustomUrl();
     function saveLanCustomUrl(val) {
@@ -12585,12 +12610,14 @@
         const displayUrl = normalizeEditableUrl(lanCustomUrl, false);
         if (adminUrl) return { adminUrl, displayUrl: displayUrl || adminUrl, isCustom: true };
       }
+      const fallbackAdmin = getCurrentPageUrl(true);
+      const fallbackDisplay = getCurrentPageUrl(false);
       const urls = (lanInfo.active && Array.isArray(lanInfo.urls) && lanInfo.urls.length)
         ? lanInfo.urls
-        : (/^https?:$/i.test(location.protocol) ? [location.origin + "/index.html?admin=1"] : []);
+        : (fallbackAdmin ? [fallbackAdmin] : []);
       const dUrls = (lanInfo.active && Array.isArray(lanInfo.displayUrls) && lanInfo.displayUrls.length)
         ? lanInfo.displayUrls
-        : urls.map(u => u.replace("?admin=1", ""));
+        : (fallbackDisplay ? [fallbackDisplay] : urls.map(u => u.replace("?admin=1", "")));
       const i = Math.min(Math.max(0, Number(idx) || 0), Math.max(0, urls.length - 1));
       return { adminUrl: urls[i] || "", displayUrl: dUrls[i] || "", isCustom: false };
     }
@@ -12624,6 +12651,8 @@
           hint.innerHTML = "Format URL belum valid — contoh: <code>http://192.168.1.10:8080/index.html?admin=1</code>.";
         } else if (isLocalhost) {
           hint.innerHTML = "<b>Perhatian:</b> alamat <code>localhost</code> hanya bisa dibuka di PC ini. Jalankan <code>Jalankan_Layar_Masjid.bat</code> atau ketik IP Wi-Fi/Hotspot PC (mis. <code>http://192.168.1.10:8080/index.html?admin=1</code>) agar HP bisa membuka &amp; mengedit.";
+        } else if (!lanInfo.active && /^https?:$/i.test(location.protocol)) {
+          hint.innerHTML = "Barcode memakai alamat lengkap halaman ini (termasuk nama folder GitHub Pages bila ada). Agar perubahan dari HP langsung tersinkron ke layar TV, gunakan tab <b>Google Sheets</b> (online) atau jalankan <code>Jalankan_Layar_Masjid.bat</code> (Wi-Fi/Hotspot lokal)." + (isCustom ? " (Memakai link edit manual — klik <b>Pakai IP Otomatis</b> untuk kembali.)" : "");
         } else {
           hint.innerHTML = "Saat discan kamera HP dalam Wi-Fi / Hotspot / Tethering yang sama, <b>link website langsung muncul</b> untuk dibuka dan masuk ke menu edit pengaturan." + (isCustom ? " (Memakai link edit manual — klik <b>Pakai IP Otomatis</b> untuk kembali.)" : "");
         }
@@ -12881,7 +12910,7 @@
       }
       const urls = Array.isArray(lanInfo.urls) ? lanInfo.urls : [];
       if (!urls.length) {
-        const fbUrl = location.origin + "/index.html?admin=1";
+        const fbUrl = getCurrentPageUrl(true);
         list.innerHTML = '<div class="lan-url-row">'
           + '<button type="button" class="lan-qr-thumb" data-lan-qr-zoom="admin" data-lan-idx="0" data-lan-detected="1" title="Perbesar Barcode">'
           + '<span data-lan-qr-slot="' + esc(fbUrl) + '"></span></button>'

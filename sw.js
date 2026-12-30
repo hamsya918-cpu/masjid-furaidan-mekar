@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "dam-masjid-offline-v34";
+const CACHE_NAME = "dam-masjid-offline-v35";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
