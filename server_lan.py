@@ -43,6 +43,23 @@ def _record_remote_event(ev_type: str, client_id: str) -> dict:
         return dict(_remote_event)
 
 
+def _record_scan_event(client_id: str, remote_ip: str) -> dict:
+    now_ms = int(time.time() * 1000)
+    cid = str(client_id or "").strip()[:80]
+    ip = str(remote_ip or "").strip()
+    with _lock:
+        prev_ts = int(_remote_event.get("ts") or 0)
+        # Hindari notifikasi ganda bila GET ?admin=1 dan POST /api/remote/ping datang berurutan dari HP yang sama
+        if _remote_event.get("type") == "scan" and _remote_event.get("clientId") == f"ip:{ip}" and (now_ms - prev_ts) < 5000:
+            _remote_event["clientId"] = cid
+            return dict(_remote_event)
+        ts = max(now_ms, prev_ts + 1)
+        _remote_event["ts"] = ts
+        _remote_event["type"] = "scan"
+        _remote_event["clientId"] = cid
+        return dict(_remote_event)
+
+
 def _get_remote_event() -> dict:
     with _lock:
         return dict(_remote_event)
@@ -216,8 +233,14 @@ class DamHandler(SimpleHTTPRequestHandler):
             return True
         return False
 
+    def end_headers(self) -> None:
+        if getattr(self, "_revalidate_static", False):
+            self.send_header("Cache-Control", "no-cache, must-revalidate")
+        super().end_headers()
+
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
+        self._revalidate_static = False
         if parsed.path == "/api/info":
             port = self.server.server_address[1]
             ips = get_lan_ips()
@@ -272,6 +295,17 @@ class DamHandler(SimpleHTTPRequestHandler):
             self._send_json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "Tidak ditemukan"})
             return
 
+        lower_path = parsed.path.lower()
+        if lower_path in ("/", "/index.html", "/sw.js", "/manifest.json"):
+            self._revalidate_static = True
+        if lower_path in ("/", "/index.html"):
+            qs = parse_qs(parsed.query)
+            if (qs.get("admin") or [""])[0] == "1":
+                remote_ip = self.client_address[0]
+                local_ips = {"127.0.0.1", "::1", *get_lan_ips()}
+                if remote_ip not in local_ips:
+                    _record_scan_event(f"ip:{remote_ip}", remote_ip)
+
         try:
             super().do_GET()
         except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
@@ -300,8 +334,9 @@ class DamHandler(SimpleHTTPRequestHandler):
             if ev != "scan":
                 self._send_json(HTTPStatus.BAD_REQUEST, {"ok": False, "error": "Event tidak valid"})
                 return
-            cid = str(body.get("clientId") or self.headers.get("X-Dam-Client") or self.client_address[0]).strip()[:80]
-            rev = _record_remote_event("scan", cid)
+            remote_ip = self.client_address[0]
+            cid = str(body.get("clientId") or self.headers.get("X-Dam-Client") or remote_ip).strip()[:80]
+            rev = _record_scan_event(cid, remote_ip)
             self._send_json(HTTPStatus.OK, {"ok": True, "remoteEvent": rev})
             return
 

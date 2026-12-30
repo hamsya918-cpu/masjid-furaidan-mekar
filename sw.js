@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME = "dam-masjid-offline-v35";
+const CACHE_NAME = "dam-masjid-offline-v36";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -92,16 +92,13 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
   if (req.mode === "navigate") {
     event.respondWith(
-      caches.match("./index.html").then((cached) => {
-        const net = fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy));
-          }
-          return res;
-        }).catch(() => cached);
-        return cached || net;
-      })
+      fetch(req).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy));
+        }
+        return res;
+      }).catch(() => caches.match("./index.html"))
     );
     return;
   }

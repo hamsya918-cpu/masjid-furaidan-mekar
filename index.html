@@ -12844,8 +12844,9 @@
       const lm = $("#loginModal");
       const loginOpen = !!(lm && !lm.hidden);
       if (ev.type === "scan") {
-        if (qrOpen || (drOpen && onJaringanTab)) {
+        if (qrOpen || drOpen || loginOpen) {
           closeQrZoom();
+          if (lm) lm.hidden = true;
           if (typeof adminSnapshot !== "undefined") adminSnapshot = null;
           if (typeof closeAdmin === "function") closeAdmin();
           toast("HP berhasil scan — kembali ke layar utama");
@@ -13157,10 +13158,14 @@
       closeAdmin(); toast("Perubahan dibatalkan");
     });
     $("#btnAdminSave").addEventListener("click", async () => {
-      saveState(); applySettings(); buildSlides();
       adminSnapshot = null;
       closeQrZoom();
       closeAdmin();
+      const lmSave = $("#loginModal");
+      if (lmSave) lmSave.hidden = true;
+      saveState();
+      try { applySettings(); } catch (e) { }
+      try { buildSlides(); } catch (e) { }
       const lanRes = await lanPushState();
       if (lanRes.unauth) {
         toast("Tersimpan di browser — login ulang agar tersinkron ke perangkat lain");
@@ -14607,7 +14612,7 @@
             if (lanInfo.active) await lanPullState(false);
             else await lanRefreshInfo();
           }
-          setTimeout(lanPollLoop, lanInfo.active ? (uiOpen ? 1200 : 3000) : 6000);
+          setTimeout(lanPollLoop, lanInfo.active ? (uiOpen ? 800 : 3000) : 6000);
         };
         setTimeout(lanPollLoop, lanInfo.active ? 1500 : 5000);
       }
