@@ -25,13 +25,21 @@ if defined CHROME (
 
 where py >nul 2>&1
 if %errorlevel%==0 (
-  py -m http.server 8080
+  if exist "%~dp0server_lan.py" (
+    py "%~dp0server_lan.py"
+  ) else (
+    py -m http.server 8080
+  )
   goto :end
 )
 
 where python >nul 2>&1
 if %errorlevel%==0 (
-  python -m http.server 8080
+  if exist "%~dp0server_lan.py" (
+    python "%~dp0server_lan.py"
+  ) else (
+    python -m http.server 8080
+  )
   goto :end
 )
 

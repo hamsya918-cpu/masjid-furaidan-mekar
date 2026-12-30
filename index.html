@@ -2074,63 +2074,136 @@
 
     #modeOverlay {
       position: absolute;
-      inset: 118px 44px 96px;
-      z-index: 40;
+      inset: 0;
+      z-index: 45;
       display: flex;
       align-items: center;
-      justify-content: center
+      justify-content: center;
+      background: var(--mk-outer-bg, #07101f)
     }
 
     #modeOverlay[hidden] {
       display: none
     }
 
+    #stage,
+    #stage[data-mode-template="klasik"] {
+      --mk-outer-bg: #07101f;
+      --mk-bg: #0f1a30;
+      --mk-stroke: var(--accent);
+      --mk-ink: #ffffff;
+      --mk-sub: rgba(255, 255, 255, .88);
+      --mk-accent: var(--accent)
+    }
+
+    #stage[data-theme="emas"] {
+      --mk-outer-bg: #fdf3df;
+      --mk-bg: #ffffff;
+      --mk-stroke: var(--accent-solid);
+      --mk-ink: #1e1e1e;
+      --mk-sub: #2f2f2f;
+      --mk-accent: var(--accent-solid)
+    }
+
+    #stage[data-theme="emas"][data-accent="cokelat"] {
+      --mk-stroke: #e08e00;
+      --mk-accent: #b45309
+    }
+
+    #stage[data-theme="putih"] {
+      --mk-outer-bg: #eef2f7;
+      --mk-bg: #ffffff;
+      --mk-stroke: var(--accent-solid);
+      --mk-ink: #0f172a;
+      --mk-sub: #334155;
+      --mk-accent: var(--accent-solid)
+    }
+
+    #stage[data-theme="zamrud"] {
+      --mk-outer-bg: #02261c;
+      --mk-bg: #063d2e
+    }
+
+    #stage[data-theme="marun"] {
+      --mk-outer-bg: #2c0811;
+      --mk-bg: #4c111e
+    }
+
+    #stage[data-theme="senja"] {
+      --mk-outer-bg: #2b140d;
+      --mk-bg: #452010
+    }
+
+    #stage[data-theme="pagi"] {
+      --mk-outer-bg: #082f49;
+      --mk-bg: #0c4469
+    }
+
+    #stage[data-theme="foto"] {
+      --mk-outer-bg: rgba(5, 10, 14, .82);
+      --mk-bg: rgba(10, 16, 24, .92)
+    }
+
+    #stage[data-accent="hitam"]:not([data-theme="emas"]):not([data-theme="putih"]) {
+      --mk-stroke: #e5e7eb;
+      --mk-accent: #f8fafc
+    }
+
     .mode-card {
+      width: 100%;
+      height: 100%;
+      max-width: none;
       text-align: center;
-      background: rgba(2, 6, 4, .92);
-      border: 2px solid var(--accent);
-      border-radius: 32px;
-      padding: 64px 90px;
-      color: #fff;
-      max-width: 1200px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, .5)
+      background: radial-gradient(ellipse at 50% 44%, var(--mk-bg) 0%, var(--mk-outer-bg) 100%);
+      border: 0;
+      border-radius: 0;
+      padding: 72px 110px;
+      color: var(--mk-ink);
+      box-shadow: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center
     }
 
     #modeKicker {
-      font-size: 26px;
+      font-size: 32px;
       font-weight: 800;
       letter-spacing: 4px;
-      color: var(--accent);
+      color: var(--mk-accent);
       text-transform: uppercase
     }
 
     #modeTitle {
-      font-size: 110px;
+      font-size: 128px;
       font-weight: 800;
-      line-height: 1.05;
-      margin-top: 12px
+      line-height: 1.06;
+      margin-top: 16px;
+      color: var(--mk-ink)
     }
 
     #modeName {
-      font-size: 44px;
+      font-size: 52px;
       font-weight: 700;
-      margin-top: 8px
+      margin-top: 12px;
+      color: var(--mk-ink)
     }
 
     #modeCount {
-      font-size: 84px;
+      font-size: 152px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--mk-accent);
       font-variant-numeric: tabular-nums;
-      margin-top: 14px;
-      line-height: 1.05
+      margin-top: 22px;
+      line-height: 1
     }
 
     #modeSub {
-      font-size: 28px;
-      color: rgba(255, 255, 255, .82);
-      margin-top: 16px;
-      line-height: 1.45
+      font-size: 34px;
+      color: var(--mk-sub);
+      margin-top: 24px;
+      line-height: 1.45;
+      max-width: 1320px
     }
 
     #stage[data-mode="adzan"] #modeTitle {
@@ -7451,6 +7524,535 @@
     #stage[data-schedule-template="bismillah"][data-cd-badge-pos="sembunyi"] .bismillah-cd-wrap {
       display: none
     }
+
+    /* ===== AUTORUN & MODE SIAGA (OFF) LAYAR TV / KOMPUTER ===== */
+    #powerOffOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #000000;
+      color: rgba(255, 255, 255, .72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: pointer;
+    }
+
+    #powerOffOverlay[hidden] {
+      display: none !important;
+    }
+
+    #powerOffOverlay[data-off-display="hitam"] .po-info {
+      display: none;
+    }
+
+    #powerOffOverlay .po-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    #powerOffOverlay .po-clock {
+      font-size: clamp(56px, 12vw, 148px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, .28);
+    }
+
+    #powerOffOverlay .po-label {
+      font-size: clamp(16px, 1.8vw, 24px);
+      font-weight: 600;
+      color: rgba(255, 255, 255, .24);
+      letter-spacing: 0.02em;
+    }
+
+    #powerOffOverlay .po-next {
+      font-size: clamp(14px, 1.4vw, 20px);
+      color: rgba(255, 255, 255, .20);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #powerOffOverlay .po-controls {
+      position: fixed;
+      left: 50%;
+      bottom: 96px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, .86);
+      border: 1px solid rgba(255, 255, 255, .18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+
+    #powerOffOverlay.po-show .po-controls,
+    #powerOffOverlay .po-controls:focus-within {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #powerOffOverlay .po-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, .26);
+      background: rgba(255, 255, 255, .1);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    #powerOffOverlay .po-btn:hover {
+      background: rgba(255, 255, 255, .2);
+    }
+
+    #powerOffOverlay .po-btn-exit {
+      background: rgba(220, 38, 38, .85);
+      border-color: rgba(248, 113, 113, .65);
+    }
+
+    #adminDrawer .power-status-box {
+      background: var(--ad-surface-2);
+      border: 1px solid var(--ad-border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--ad-text-2);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    #adminDrawer .power-status-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: var(--ad-text);
+      font-weight: 700;
+    }
+
+    #adminDrawer .power-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    #adminDrawer .power-badge.is-on {
+      background: rgba(22, 163, 74, .16);
+      color: #15803d;
+      border: 1px solid rgba(22, 163, 74, .35);
+    }
+
+    #adminDrawer.admin-dark .power-badge.is-on {
+      color: #86efac;
+      border-color: rgba(134, 239, 172, .35);
+    }
+
+    #adminDrawer .power-badge.is-off {
+      background: rgba(100, 116, 139, .18);
+      color: #334155;
+      border: 1px solid rgba(100, 116, 139, .38);
+    }
+
+    #adminDrawer.admin-dark .power-badge.is-off {
+      color: #cbd5e1;
+      border-color: rgba(203, 213, 225, .32);
+    }
+
+    #adminDrawer .power-badge.is-override {
+      background: rgba(37, 99, 235, .16);
+      color: #1d4ed8;
+      border: 1px solid rgba(37, 99, 235, .35);
+    }
+
+    #adminDrawer.admin-dark .power-badge.is-override {
+      color: #93c5fd;
+      border-color: rgba(147, 197, 253, .38);
+    }
+
+    #adminDrawer .power-slot-card {
+      background: var(--ad-surface);
+      border: 1px solid var(--ad-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 10px 0;
+    }
+
+    #adminDrawer .power-slot-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ad-text);
+      margin-bottom: 10px;
+    }
+
+    #adminDrawer .power-inline-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #adminDrawer .power-offset-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #adminDrawer .power-offset-wrap .in {
+      min-width: 68px;
+      text-align: center;
+    }
+
+    #adminDrawer .power-note {
+      background: var(--ad-accent-soft);
+      border: 1px solid var(--ad-border-strong);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ad-text-2);
+      margin: 10px 0 12px;
+    }
+
+    #adminDrawer .power-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    #adminDrawer .power-guide-card {
+      background: var(--ad-surface);
+      border: 1px solid var(--ad-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ad-text-2);
+    }
+
+    #adminDrawer .power-guide-card h4 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      color: var(--ad-text);
+    }
+
+    #adminDrawer .power-guide-card code {
+      background: var(--ad-surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 640px) {
+      #adminDrawer .power-inline-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #adminDrawer .lan-url-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 8px 0 4px;
+    }
+
+    #adminDrawer .lan-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--ad-surface);
+      border: 1px solid var(--ad-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    #adminDrawer .lan-url-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ad-text);
+      word-break: break-all;
+      flex: 1 1 220px;
+    }
+
+    #adminDrawer .lan-qr-thumb {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+    }
+
+    #adminDrawer .lan-qr-thumb canvas {
+      display: block;
+      width: 96px;
+      height: 96px;
+      image-rendering: pixelated;
+    }
+
+    #adminDrawer .lan-wifi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.85fr);
+      gap: 14px;
+      align-items: start;
+      margin-top: 8px;
+    }
+
+    #adminDrawer .lan-wifi-card,
+    #adminDrawer .lan-wifi-preview {
+      background: var(--ad-surface);
+      border: 1px solid var(--ad-border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    #adminDrawer .lan-wifi-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    #adminDrawer .lan-qr-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      min-width: 196px;
+      min-height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: center;
+    }
+
+    #adminDrawer .lan-qr-box canvas {
+      display: block;
+      width: 184px;
+      height: 184px;
+      image-rendering: pixelated;
+    }
+
+    #adminDrawer .lan-pass-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #adminDrawer .lan-pass-row .in {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    @media (max-width: 820px) {
+      #adminDrawer .lan-wifi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    #qrZoomModal {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(2, 6, 23, .76);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #qrZoomModal[hidden] {
+      display: none !important;
+    }
+
+    .qr-zoom-card {
+      width: min(860px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qr-zoom-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .qr-zoom-head h3 {
+      margin: 0;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .qr-zoom-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .qr-zoom-tab {
+      appearance: none;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qr-zoom-tab.active {
+      background: #1e3a5f;
+      border-color: #1e3a5f;
+      color: #ffffff;
+    }
+
+    .qr-zoom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .qr-zoom-item {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .qr-zoom-item canvas {
+      display: block;
+      width: min(290px, 68vw);
+      height: auto;
+      aspect-ratio: 1 / 1;
+      image-rendering: pixelated;
+    }
+
+    .qr-zoom-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a5f;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .qr-zoom-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .qr-zoom-sub {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #475569;
+      word-break: break-all;
+    }
+
+    .qr-zoom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .qr-zoom-actions .btn {
+      appearance: none;
+      border: 1px solid #1e3a5f;
+      background: #1e3a5f;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qr-zoom-actions .btn.ghost {
+      background: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    @media print {
+      body.printing-qr>*:not(#qrZoomModal) {
+        display: none !important;
+      }
+
+      body.printing-qr #qrZoomModal {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+
+      body.printing-qr .qr-zoom-card {
+        width: 100% !important;
+        max-height: none !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        padding: 0 !important;
+      }
+
+      body.printing-qr .qr-zoom-tabs,
+      body.printing-qr .qr-zoom-actions,
+      body.printing-qr #btnQrZoomClose {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 
@@ -7779,6 +8381,8 @@
         <button class="tab-btn" data-tab="jadwal">Jadwal sholat</button>
         <button class="tab-btn" data-tab="mode">Mode sholat</button>
         <button class="tab-btn" data-tab="tampilan">Tampilan</button>
+        <button class="tab-btn" data-tab="power">Autorun &amp; TV</button>
+        <button class="tab-btn" data-tab="jaringan">Wi-Fi / HP</button>
         <button class="tab-btn" data-tab="teks">Teks berjalan</button>
         <button class="tab-btn" data-tab="foto">Foto</button>
         <button class="tab-btn" data-tab="video">Video YouTube</button>
@@ -7920,7 +8524,7 @@
               data-set="modes.jumatDuration"></div>
           <div class="fld"><label>Tampilan menjelang adzan, sholat &amp; iqomah</label>
             <select class="in" data-set="display.modeTemplate">
-              <option value="klasik">Klasik Gelap (Bawaan)</option>
+              <option value="klasik">Klasik Fullscreen (Bawaan — Ikuti Tema &amp; Warna)</option>
               <option value="mihrab">Bingkai Mihrab (Baru — Ikuti Tema &amp; Warna)</option>
               <option value="haram">Jam Besar Masjidil Haram (Baru — Ikuti Tema Latar)</option>
             </select>
@@ -8084,7 +8688,7 @@
           </div>
           <div class="fld"><label>Tampilan menjelang adzan, sholat &amp; iqomah</label>
             <select class="in" data-set="display.modeTemplate">
-              <option value="klasik">Klasik Gelap (Bawaan)</option>
+              <option value="klasik">Klasik Fullscreen (Bawaan — Ikuti Tema &amp; Warna)</option>
               <option value="mihrab">Bingkai Mihrab (Baru — Ikuti Tema &amp; Warna)</option>
               <option value="haram">Jam Besar Masjidil Haram (Baru — Ikuti Tema Latar)</option>
             </select>
@@ -8705,8 +9309,412 @@
         <p class="hint">Password disimpan sebagai hash SHA-256 dengan salt acak di browser. Ini pengaman panel
           pengaturan lokal, bukan pengganti keamanan server.</p>
       </section>
+
+      <!-- AUTORUN & JADWAL ON/OFF TV -->
+      <section class="tab-panel" data-panel="power">
+        <h3>Autorun &amp; Jadwal ON/OFF Layar</h3>
+
+        <div class="sec-title">Saat Pertama Kali Dijalankan</div>
+        <div class="fld">
+          <label class="check"><input type="checkbox" data-set="power.autoFullscreen"> Otomatis masuk Layar Penuh
+            (Fullscreen) saat aplikasi dibuka</label>
+          <p class="hint" style="margin:2px 0 8px 26px">Sebagian browser mewajibkan satu klik/sentuhan pertama sebelum
+            mengizinkan layar penuh; aplikasi akan langsung mencoba lagi pada sentuhan pertama.</p>
+          <label class="check"><input type="checkbox" data-set="power.keepAwake"> Cegah layar tidur / screensaver saat
+            status ON (Wake Lock)</label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" data-set="power.autoMuteWhenOff"> Hentikan
+            suara bip &amp; video YouTube saat layar OFF / Siaga</label>
+        </div>
+
+        <div class="sec-title">Jadwal Otomatis Layar ON &amp; OFF</div>
+        <div class="fld">
+          <label class="check"><input type="checkbox" data-set="power.scheduleEnabled"> Aktifkan jadwal otomatis ON
+            &amp; OFF layar</label>
+        </div>
+
+        <div class="grid2">
+          <div class="fld">
+            <label>Dasar penjadwalan</label>
+            <select class="in" data-set="power.scheduleMode">
+              <option value="prayer">Berdasarkan Waktu Sholat (sebelum / sesudah)</option>
+              <option value="clock">Berdasarkan Jam Tetap (mis. 04:00 – 21:30)</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>Tampilan saat layar OFF / Siaga</label>
+            <select class="in" data-set="power.offDisplay">
+              <option value="hitam">Layar Hitam Penuh (Hemat Daya)</option>
+              <option value="jam">Jam Redup &amp; Info Jam Menyala</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fld">
+          <label>Preset jadwal cepat</label>
+          <div class="btn-row" style="margin:4px 0 0;flex-wrap:wrap;gap:6px">
+            <button class="btn ghost" type="button" data-power-preset="subuh-isya">Sebelum Subuh → Sesudah Isya</button>
+            <button class="btn ghost" type="button" data-power-preset="subuh-dzuhur-isya">Subuh + Dzuhur s/d
+              Isya</button>
+            <button class="btn ghost" type="button" data-power-preset="dzuhur-isya">Sebelum Dzuhur → Sesudah
+              Isya</button>
+            <button class="btn ghost" type="button" data-power-preset="clock-default">Jam 04:00 → 21:30</button>
+          </div>
+        </div>
+
+        <div id="powerPrayerWrap">
+          <div class="power-slot-card">
+            <div class="power-slot-title">Jadwal Aktif 1 (ON → OFF)</div>
+            <div class="fld" style="margin-bottom:8px">
+              <label>Waktu layar ON (mulai menyala)</label>
+              <div class="power-inline-row">
+                <select class="in" data-set="power.on1Ref">
+                  <option value="Imsak">Imsak</option>
+                  <option value="Subuh">Subuh</option>
+                  <option value="Terbit">Terbit</option>
+                  <option value="Dzuhur">Dzuhur</option>
+                  <option value="Ashar">Ashar</option>
+                  <option value="Maghrib">Maghrib</option>
+                  <option value="Isya">Isya</option>
+                </select>
+                <select class="in" data-set="power.on1Dir">
+                  <option value="sebelum">Sebelum</option>
+                  <option value="sesudah">Sesudah</option>
+                </select>
+                <div class="power-offset-wrap">
+                  <input class="in" type="number" min="0" max="240" step="1" data-set="power.on1Offset">
+                  <span class="hint" style="margin:0;white-space:nowrap">mnt</span>
+                </div>
+              </div>
+            </div>
+            <div class="fld" style="margin-bottom:0">
+              <label>Waktu layar OFF (masuk siaga)</label>
+              <div class="power-inline-row">
+                <select class="in" data-set="power.off1Ref">
+                  <option value="Imsak">Imsak</option>
+                  <option value="Subuh">Subuh</option>
+                  <option value="Terbit">Terbit</option>
+                  <option value="Dzuhur">Dzuhur</option>
+                  <option value="Ashar">Ashar</option>
+                  <option value="Maghrib">Maghrib</option>
+                  <option value="Isya">Isya</option>
+                </select>
+                <select class="in" data-set="power.off1Dir">
+                  <option value="sebelum">Sebelum</option>
+                  <option value="sesudah">Sesudah</option>
+                </select>
+                <div class="power-offset-wrap">
+                  <input class="in" type="number" min="0" max="240" step="1" data-set="power.off1Offset">
+                  <span class="hint" style="margin:0;white-space:nowrap">mnt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fld" style="margin:8px 0 4px">
+            <label class="check"><input type="checkbox" data-set="power.slot2Enabled"> Tambah Jadwal Aktif 2 (opsional,
+              mis. mati setelah Subuh lalu nyala lagi sebelum Dzuhur s/d sesudah Isya)</label>
+          </div>
+
+          <div id="powerSlot2Wrap" class="power-slot-card">
+            <div class="power-slot-title">Jadwal Aktif 2 (ON → OFF)</div>
+            <div class="fld" style="margin-bottom:8px">
+              <label>Waktu layar ON 2 (mulai menyala)</label>
+              <div class="power-inline-row">
+                <select class="in" data-set="power.on2Ref">
+                  <option value="Imsak">Imsak</option>
+                  <option value="Subuh">Subuh</option>
+                  <option value="Terbit">Terbit</option>
+                  <option value="Dzuhur">Dzuhur</option>
+                  <option value="Ashar">Ashar</option>
+                  <option value="Maghrib">Maghrib</option>
+                  <option value="Isya">Isya</option>
+                </select>
+                <select class="in" data-set="power.on2Dir">
+                  <option value="sebelum">Sebelum</option>
+                  <option value="sesudah">Sesudah</option>
+                </select>
+                <div class="power-offset-wrap">
+                  <input class="in" type="number" min="0" max="240" step="1" data-set="power.on2Offset">
+                  <span class="hint" style="margin:0;white-space:nowrap">mnt</span>
+                </div>
+              </div>
+            </div>
+            <div class="fld" style="margin-bottom:0">
+              <label>Waktu layar OFF 2 (masuk siaga)</label>
+              <div class="power-inline-row">
+                <select class="in" data-set="power.off2Ref">
+                  <option value="Imsak">Imsak</option>
+                  <option value="Subuh">Subuh</option>
+                  <option value="Terbit">Terbit</option>
+                  <option value="Dzuhur">Dzuhur</option>
+                  <option value="Ashar">Ashar</option>
+                  <option value="Maghrib">Maghrib</option>
+                  <option value="Isya">Isya</option>
+                </select>
+                <select class="in" data-set="power.off2Dir">
+                  <option value="sebelum">Sebelum</option>
+                  <option value="sesudah">Sesudah</option>
+                </select>
+                <div class="power-offset-wrap">
+                  <input class="in" type="number" min="0" max="240" step="1" data-set="power.off2Offset">
+                  <span class="hint" style="margin:0;white-space:nowrap">mnt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="powerPrayerSummary">Menghitung jadwal aktif hari ini...</p>
+        </div>
+
+        <div id="powerClockWrap" class="power-slot-card" hidden>
+          <div class="power-slot-title">Jam Tetap (ON → OFF)</div>
+          <div class="grid2">
+            <div class="fld" style="margin-bottom:0">
+              <label>Jam layar ON (menyala)</label>
+              <input class="in" type="time" data-set="power.clockOn">
+            </div>
+            <div class="fld" style="margin-bottom:0">
+              <label>Jam layar OFF (siaga)</label>
+              <input class="in" type="time" data-set="power.clockOff">
+            </div>
+          </div>
+          <p class="hint" style="margin:8px 0 0">Mendukung melewati tengah malam (mis. ON 22:00 → OFF 05:00). Jika jam
+            ON dan OFF sama, layar tetap ON agar tidak terkunci gelap.</p>
+        </div>
+
+        <div class="sec-title">Status Saat Ini &amp; Uji Layar</div>
+        <div class="power-status-box" id="powerStatusBox">
+          <div class="power-status-head">
+            <span class="power-badge is-on" id="powerStatusBadge">ON</span>
+            <span id="powerStatusText">Jadwal otomatis nonaktif — layar selalu ON.</span>
+          </div>
+          <div id="powerStatusDetail"></div>
+        </div>
+        <div class="btn-row" style="flex-wrap:wrap;gap:8px">
+          <button class="btn ghost" type="button" id="btnPowerTestOff">Test Layar OFF / Siaga</button>
+          <button class="btn ghost" type="button" id="btnPowerWakeNow">Nyalakan Sementara (Override)</button>
+          <button class="btn ghost" type="button" id="btnPowerAuto">Kembali ke Otomatis</button>
+        </div>
+
+        <div class="sec-title">Panduan Autorun di Komputer &amp; TV</div>
+        <div class="power-note">
+          <b>Catatan penting:</b> aplikasi web di browser tidak dapat memutus atau menyalakan arus listrik fisik TV
+          maupun komputer. Saat jadwal <b>OFF</b>, aplikasi masuk mode layar hitam/redup hemat daya (video YouTube &amp;
+          suara bip dihentikan, Wake Lock dilepas). Untuk mematikan/menyalakan listrik fisik secara otomatis, gunakan
+          <b>Timer TV bawaan</b>, <b>Smart Plug Wi-Fi</b>, atau <b>BIOS / Task Scheduler</b> pada komputer.
+        </div>
+        <div class="power-guide-grid">
+          <div class="power-guide-card">
+            <h4>Komputer Windows</h4>
+            <div>1. Gunakan <code>Jalankan_Layar_Masjid_Autorun.bat</code> untuk membuka server lokal + Chrome/Edge mode
+              <b>Kiosk layar penuh</b> dengan izin autoplay suara.
+            </div>
+            <div style="margin-top:6px">2. Jalankan <code>Pasang_Autorun_Windows.bat</code> untuk memasang (atau
+              menghapus) shortcut di folder <b>Startup Windows</b> sehingga layar otomatis berjalan setiap PC menyala.
+            </div>
+            <div style="margin-top:6px">3. Atur <i>Power Options → Never Sleep</i> di Windows atau gunakan Wake Lock di
+              atas.</div>
+          </div>
+          <div class="power-guide-card">
+            <h4>Android TV / Smart TV</h4>
+            <div>1. Buka alamat layar (mis. <code>http://IP-KOMPUTER:8080/index.html</code> atau URL hosting) di
+              browser TV.</div>
+            <div style="margin-top:6px">2. Agar langsung jalan saat TV menyala, gunakan aplikasi browser kiosk seperti
+              <b>Fully Kiosk Browser</b> (opsi <i>Launch on Boot</i>) atau menu <i>Autostart</i> pada Android TV.
+            </div>
+            <div style="margin-top:6px">3. Untuk mati/nyala fisik layar TV sesuai jam, aktifkan <b>On/Off Timer</b>
+              bawaan TV atau gunakan <b>Smart Plug</b> terjadwal.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AKSES PENGATURAN VIA WI-FI / HOTSPOT / TETHERING -->
+      <section class="tab-panel" data-panel="jaringan">
+        <h3>Pengaturan dari HP / Laptop (Wi-Fi / Hotspot / Tethering)</h3>
+
+        <div class="power-status-box" id="lanStatusBox">
+          <div class="power-status-head">
+            <span class="power-badge is-off" id="lanStatusBadge">MEMERIKSA</span>
+            <span id="lanStatusText">Memeriksa koneksi server lokal...</span>
+          </div>
+          <div id="lanStatusDetail"></div>
+        </div>
+
+        <div class="btn-row" style="flex-wrap:wrap;gap:8px;margin-top:4px">
+          <button class="btn ghost" type="button" id="btnLanRefresh">Muat Ulang Status &amp; IP</button>
+          <button class="btn ghost" type="button" id="btnLanPushNow">Kirim Pengaturan Perangkat Ini ke Server</button>
+          <button class="btn ghost" type="button" id="btnLanPullNow">Ambil Pengaturan Terbaru dari Server</button>
+        </div>
+
+        <div class="sec-title">Barcode Link Website Pengaturan (Langsung Muncul Link saat Discan)</div>
+        <div class="lan-wifi-grid">
+          <div class="lan-wifi-card">
+            <div class="fld" style="margin-bottom:8px">
+              <label>Link Website Pengaturan (bisa diedit langsung — barcode otomatis mengikuti)</label>
+              <div class="lan-pass-row" style="flex-wrap:wrap">
+                <input class="in" id="lanCustomUrl" type="text" autocomplete="off"
+                  placeholder="http://192.168.1.x:8080/index.html?admin=1">
+                <button class="btn ghost" type="button" id="btnLanUrlAuto"
+                  style="padding:9px 12px;white-space:nowrap">Pakai IP Otomatis</button>
+              </div>
+              <p class="hint" id="lanLinkHint" style="margin:6px 0 0">Saat discan kamera HP dalam Wi-Fi / Hotspot /
+                Tethering yang sama, <b>link website langsung muncul</b> untuk dibuka dan masuk ke menu edit
+                pengaturan.</p>
+            </div>
+            <div class="btn-row" style="margin:8px 0 10px;flex-wrap:wrap;gap:6px">
+              <button class="btn ghost" type="button" id="btnLanLinkCopy">Salin Link</button>
+              <button class="btn ghost" type="button" id="btnLanLinkOpen">Buka &amp; Edit</button>
+              <button class="btn ghost" type="button" id="btnLanLinkZoom">Perbesar Barcode</button>
+              <button class="btn ghost" type="button" id="btnLanLinkDownload">Unduh PNG</button>
+            </div>
+            <div class="hint" style="margin:0 0 6px;font-weight:600">Daftar IP Jaringan Terdeteksi:</div>
+            <div id="lanUrlList" class="lan-url-list">
+              <p class="hint">Menunggu deteksi alamat IP jaringan lokal...</p>
+            </div>
+            <p class="hint" style="margin:8px 0 0">Tambahan <code>?admin=1</code> membuat halaman pengaturan langsung
+              terbuka saat link dibuka dari HP. Begitu HP berhasil scan/login atau menekan <b>Simpan</b>, menu
+              Pengaturan &amp; barcode di monitor/TV otomatis tertutup dan kembali ke layar utama tanpa perlu mouse.</p>
+          </div>
+
+          <div class="lan-wifi-preview">
+            <div style="font-weight:700;font-size:14px;color:var(--ad-text)">Scan Link Website Pengaturan</div>
+            <div class="lan-qr-box" id="lanLinkQrBox">Menunggu alamat IP atau isi link manual di samping.</div>
+            <div class="hint" id="lanLinkQrMeta"
+              style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all">
+            </div>
+            <div class="btn-row" style="margin:0;justify-content:center;flex-wrap:wrap;gap:6px">
+              <button class="btn ghost" type="button" id="btnLanLinkZoom2">Perbesar</button>
+              <button class="btn ghost" type="button" id="btnLanBothZoomTop">2 Barcode (Link + Wi-Fi)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-title">Opsional: Barcode Sambung Wi-Fi / Hotspot Otomatis</div>
+        <div class="lan-wifi-grid">
+          <div class="lan-wifi-card">
+            <div class="fld">
+              <label>Jenis koneksi</label>
+              <select class="in" id="lanWifiMode">
+                <option value="wifi">Wi-Fi yang Sama</option>
+                <option value="hotspot">Hotspot Data (HP / Windows Mobile Hotspot)</option>
+                <option value="tethering">Tethering Wi-Fi</option>
+                <option value="usb">Tethering USB (Kabel — Tanpa Barcode Wi-Fi)</option>
+              </select>
+            </div>
+            <div id="lanWifiFields">
+              <div class="fld">
+                <label>Nama jaringan (SSID)</label>
+                <input class="in" id="lanWifiSsid" autocomplete="off" placeholder="mis. WiFi_Masjid atau Hotspot_HP">
+              </div>
+              <div class="grid2">
+                <div class="fld">
+                  <label>Keamanan jaringan</label>
+                  <select class="in" id="lanWifiEnc">
+                    <option value="WPA">WPA / WPA2 / WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Tanpa Password (Terbuka)</option>
+                  </select>
+                </div>
+                <div class="fld">
+                  <label>Password / Sandi</label>
+                  <div class="lan-pass-row">
+                    <input class="in" id="lanWifiPass" type="password" autocomplete="new-password"
+                      placeholder="Sandi Wi-Fi / Hotspot">
+                    <button class="btn ghost" type="button" id="btnLanWifiTogglePass"
+                      style="padding:9px 12px;white-space:nowrap">Lihat</button>
+                  </div>
+                </div>
+              </div>
+              <label class="check" style="margin-top:4px"><input type="checkbox" id="lanWifiHidden"> Jaringan
+                tersembunyi (Hidden SSID)</label>
+            </div>
+            <div id="lanUsbNote" class="power-note" hidden style="margin:8px 0 0">
+              <b>Tethering USB</b> memakai kabel data sehingga HP dan PC langsung terhubung tanpa barcode Wi-Fi. Setelah
+              Tethering USB aktif, klik <b>Muat Ulang Status &amp; IP</b> lalu scan barcode <b>Alamat Pengaturan</b> di
+              atas.
+            </div>
+            <p class="hint" style="margin:10px 0 0">Dibuat 100% offline di browser (tanpa internet). Nama &amp; password
+              Wi-Fi disimpan <b>hanya di browser perangkat ini</b> dan tidak dibagikan lewat server layar TV.</p>
+          </div>
+
+          <div class="lan-wifi-preview">
+            <div id="lanWifiQrTitle" style="font-weight:700;font-size:14px;color:var(--ad-text)">Scan untuk Sambung
+              Wi-Fi</div>
+            <div class="lan-qr-box" id="lanWifiQrBox">Isi nama jaringan (SSID) untuk membuat barcode.</div>
+            <div class="hint" id="lanWifiQrMeta" style="margin:0"></div>
+            <div class="btn-row" style="margin:0;justify-content:center;flex-wrap:wrap;gap:6px">
+              <button class="btn ghost" type="button" id="btnLanWifiZoom">Perbesar Barcode</button>
+              <button class="btn ghost" type="button" id="btnLanBothZoom">2 Barcode (Wi-Fi + Link)</button>
+              <button class="btn ghost" type="button" id="btnLanWifiDownload">Unduh PNG</button>
+              <button class="btn ghost" type="button" id="btnLanWifiClear">Hapus</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sec-title">Cara Koneksi</div>
+        <div class="power-guide-grid">
+          <div class="power-guide-card">
+            <h4>1. Wi-Fi yang Sama</h4>
+            <div>Sambungkan HP/laptop dan komputer/TV server ke <b>router Wi-Fi yang sama</b>, lalu buka alamat
+              <code>http://IP:8080/index.html?admin=1</code> di atas pada browser HP.
+            </div>
+          </div>
+          <div class="power-guide-card">
+            <h4>2. Tethering / Hotspot Data</h4>
+            <div>Aktifkan <b>Hotspot / Tethering</b> di HP lalu sambungkan PC/TV ke hotspot HP (atau aktifkan
+              <i>Mobile Hotspot</i> Windows lalu sambungkan HP ke PC). Setelah tersambung, klik <b>Muat Ulang Status
+                &amp; IP</b> dan buka alamat yang muncul di HP.
+            </div>
+          </div>
+          <div class="power-guide-card">
+            <h4>3. Paket Data Berbeda (Beda SIM / Jarak Jauh)</h4>
+            <div>Alamat IP lokal hanya bekerja dalam satu jaringan (Wi-Fi atau tethering). Jika HP dan TV/PC memakai
+              <b>paket data/SIM terpisah</b> tanpa tethering, gunakan tab <b>Google Sheets</b> untuk sinkronisasi lewat
+              internet.
+            </div>
+          </div>
+        </div>
+        <div class="power-note">
+          <b>Tips Windows Firewall:</b> bila HP tidak bisa membuka alamat di atas padahal sudah satu Wi-Fi/hotspot,
+          pastikan server dijalankan lewat <code>Jalankan_Layar_Masjid.bat</code> atau
+          <code>Jalankan_Layar_Masjid_Autorun.bat</code>, lalu pilih <b>Izinkan akses / Allow access</b> pada jendela
+          Windows Defender Firewall untuk port <code>8080</code>.
+        </div>
+      </section>
     </div>
   </aside>
+
+  <div id="powerOffOverlay" hidden data-off-display="hitam" aria-label="Mode siaga layar">
+    <div class="po-info">
+      <div class="po-clock" id="poClock">00:00</div>
+      <div class="po-label" id="poLabel">Layar dalam mode siaga (OFF)</div>
+      <div class="po-next" id="poNextOn"></div>
+    </div>
+    <div class="po-controls">
+      <button type="button" class="po-btn" id="btnPoWake">Nyalakan Sementara</button>
+      <button type="button" class="po-btn" id="btnPoAdmin">Buka Pengaturan</button>
+      <button type="button" class="po-btn po-btn-exit" id="btnPoExitTest" hidden>× Akhiri Tes</button>
+    </div>
+  </div>
+
+  <div id="qrZoomModal" hidden role="dialog" aria-modal="true" aria-label="Perbesar Barcode QR">
+    <div class="qr-zoom-card">
+      <div class="qr-zoom-head">
+        <h3 id="qrZoomHeading">Barcode Koneksi &amp; Pengaturan</h3>
+        <button type="button" class="qr-zoom-tab" id="btnQrZoomClose">Tutup</button>
+      </div>
+      <div class="qr-zoom-tabs" id="qrZoomTabs">
+        <button type="button" class="qr-zoom-tab active" data-qr-tab="admin">Link Pengaturan HP (?admin=1)</button>
+        <button type="button" class="qr-zoom-tab" data-qr-tab="display">Layar TV</button>
+        <button type="button" class="qr-zoom-tab" data-qr-tab="both">2 Barcode (Link + Wi-Fi)</button>
+        <button type="button" class="qr-zoom-tab" data-qr-tab="wifi">Sambung Wi-Fi / Hotspot</button>
+      </div>
+      <div class="qr-zoom-grid" id="qrZoomGrid"></div>
+      <div class="qr-zoom-actions">
+        <button type="button" class="btn ghost" id="btnQrZoomDownload">Unduh PNG</button>
+        <button type="button" class="btn" id="btnQrZoomPrint">Cetak Barcode</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" role="status"></div>
 
@@ -8759,6 +9767,29 @@
         colonBlinkTargets: { clock: true, haramClock: true, haramLeft: true, schedule: true, countdown: true, modeOverlay: true }
       },
       modes: { preAdzanDuration: 10, adzanDuration: 5, iqomahDuration: 10, sholatDuration: 10, jumatDuration: 20, beep: true, beepType: "klasik" },
+      power: {
+        autoFullscreen: false,
+        keepAwake: true,
+        autoMuteWhenOff: true,
+        scheduleEnabled: false,
+        scheduleMode: "prayer",
+        offDisplay: "hitam",
+        on1Ref: "Subuh",
+        on1Dir: "sebelum",
+        on1Offset: 30,
+        off1Ref: "Isya",
+        off1Dir: "sesudah",
+        off1Offset: 45,
+        slot2Enabled: false,
+        on2Ref: "Dzuhur",
+        on2Dir: "sebelum",
+        on2Offset: 30,
+        off2Ref: "Isya",
+        off2Dir: "sesudah",
+        off2Offset: 45,
+        clockOn: "04:00",
+        clockOff: "21:30"
+      },
       content: {
         photos: [
           { url: "assets/photos/kajian.jpg", title: "Kajian Rutin Masjid" },
@@ -9336,6 +10367,11 @@
     }
     function renderMedia() {
       const vp = $("#mediaViewport"); if (!vp) return;
+      if (isPowerOffActive && (!state.power || state.power.autoMuteWhenOff !== false)) {
+        clearYtWatchers();
+        vp.innerHTML = "";
+        return;
+      }
       if (!mediaSlides.length) { vp.innerHTML = '<div class="empty-slide">Selamat datang di masjid kami</div>'; return; }
       vp.innerHTML = mediaSlides[mediaIndex].html;
       playCurtainReveal(vp);
@@ -9532,7 +10568,7 @@
     const SPLIT_TEMPLATES = ["split-oranye", "split-emas", "split-hijau"];
     function isSplitTemplate(tpl) { return SPLIT_TEMPLATES.includes(tpl); }
     function splitPrayerLabel(label) {
-      return label === "Subuh" ? "Shubuh" : label === "Terbit" ? "Syuruq" : label === "Isya" ? "Isya'" : label;
+      return label === "Subuh" ? "Shubuh" : label === "Isya" ? "Isya'" : label;
     }
     function syncSplitMediaHost() {
       const vp = $("#mediaViewport");
@@ -9609,7 +10645,7 @@
           const t = prayerTimes[label];
           const isNext = nextLabel === label;
           const timeStr = t ? (pad(t.getHours()) + ":" + pad(t.getMinutes())) : "--:--";
-          const dispLabel = label === "Terbit" ? "Syuruq" : label;
+          const dispLabel = label;
           const cdStr = (isNext && next && next.date) ? fmtHMS(next.date - now) : "";
           const cdHtml = isNext ? '<span class="hr-cd">-<span class="cd-time">' + blinkColons(cdStr) + '</span></span>' : "";
           return '<div class="hr-cell' + (isNext ? " next" : "") + '" data-p="' + label + '"><span class="hr-info"><span class="hr-name">' + dispLabel + '</span>' + cdHtml + '</span><span class="hr-time">' + blinkColons(timeStr) + '</span></div>';
@@ -10063,6 +11099,7 @@
       const headLoc = $("#headLoc");
       if (headLoc) headLoc.textContent = (state.location.subLabel || "").trim();
       renderSideInfo(); renderRunning(); renderSchedule();
+      applyPowerState(new Date());
       if ($("#infoViewport")) requestAnimationFrame(() => fitInfoBody($("#infoViewport")));
     }
 
@@ -10217,7 +11254,7 @@
         $$('[data-set="display.modeTemplate"]').forEach(el => { el.value = tpl; });
         saveState();
         applySettings();
-        const tplName = tpl === "haram" ? "Jam Besar Masjidil Haram" : tpl === "mihrab" ? "Bingkai Mihrab" : "Klasik Gelap";
+        const tplName = tpl === "haram" ? "Jam Besar Masjidil Haram" : tpl === "mihrab" ? "Bingkai Mihrab" : "Klasik Fullscreen";
         openModePreview("preAdzan", "Test Preview: " + tplName);
       });
     });
@@ -10401,11 +11438,11 @@
         evPill.hidden = !evTxt;
         lastHaramEventDate = dsNow;
       }
-      if (stage.dataset.scheduleTemplate === "haram") {
+      if (!isPowerOffActive && stage.dataset.scheduleTemplate === "haram") {
         renderHaramInfoBar();
         if (state.display.haramBgPreset === "putar") applyStageBackground(state.display);
       }
-      if (isSplitTemplate(stage.dataset.scheduleTemplate) && state.display.haramBgPreset === "putar") {
+      if (!isPowerOffActive && isSplitTemplate(stage.dataset.scheduleTemplate) && state.display.haramBgPreset === "putar") {
         applyStageBackground(state.display);
       }
       const greg = new Intl.DateTimeFormat("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
@@ -10425,6 +11462,7 @@
       }
 
       const mode = getMode(now);
+      const powerSt = applyPowerState(now);
       const next = getNextPrayer(now);
       if (stage.dataset.scheduleTemplate === "haram") {
         updateHaramClockVisibility(now, next);
@@ -10435,7 +11473,7 @@
         $$(".cd-name").forEach(el => el.textContent = next.label);
         if (stage.dataset.scheduleTemplate === "haram") {
           const haramCdName = $("#haramNextBox .cd-name");
-          if (haramCdName) haramCdName.textContent = next.label === "Terbit" ? "Syuruq" : next.label;
+          if (haramCdName) haramCdName.textContent = next.label;
         }
         $$(".cd-time").forEach(el => setTimeHtml(el, cd));
         setTimeHtml($("#haramNextTime"), pad(next.date.getHours()) + ":" + pad(next.date.getMinutes()));
@@ -10443,7 +11481,8 @@
         if (spNextTick) spNextTick.textContent = splitPrayerLabel(next.label);
       }
       if (mode.mode !== prevMode) {
-        if (!mode.isPreview) {
+        const allowBeep = !mode.isPreview && !(!powerSt.effectiveOn && state.power && state.power.autoMuteWhenOff !== false);
+        if (allowBeep) {
           if (mode.mode === "adzan") playModeBeep("adzan");
           else if (mode.mode === "iqomah") playModeBeep("iqomah");
           else if (mode.mode === "sholat") playModeBeep("sholat");
@@ -10539,8 +11578,8 @@
         }
         $("#modeCount").style.display = mode.mode === "sholat" ? "" : "";
       }
-      // rotasi terpisah: panel informasi kiri dan media kanan (hanya saat mode normal)
-      if (mode.mode === "normal") {
+      // rotasi terpisah: panel informasi kiri dan media kanan (hanya saat mode normal & layar ON)
+      if (mode.mode === "normal" && !isPowerOffActive) {
         const tNow = Date.now();
         const im = infoSlides[infoIndex];
         if (im && infoSlides.length > 1 && tNow - lastInfoAt >= im.dur * 1000) {
@@ -10785,7 +11824,298 @@
       }
     }
 
+    /* ---------- autorun & jadwal ON/OFF layar ---------- */
+    let powerOverrideOn = false;
+    let powerOverrideStartedOff = false;
+    let powerPreviewOff = false;
+    let isPowerOffActive = false;
+    let poRevealTimer = null;
+    let autoFsDone = false;
+
+    function mod1440(m) { return ((Math.round(m) % 1440) + 1440) % 1440; }
+    function fmtMinHHMM(m) {
+      const mm = mod1440(m);
+      return pad(Math.floor(mm / 60)) + ":" + pad(mm % 60);
+    }
+    function parseHHMMToMin(str) {
+      const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || "").trim());
+      if (!m) return null;
+      const h = parseInt(m[1], 10), mn = parseInt(m[2], 10);
+      if (h < 0 || h > 23 || mn < 0 || mn > 59) return null;
+      return h * 60 + mn;
+    }
+    function clampPowerOffset(v) {
+      return Math.min(240, Math.max(0, Math.round(Number(v) || 0)));
+    }
+    function getPrayerRefMin(ref, dir, offset) {
+      const d = prayerTimes && prayerTimes[ref];
+      if (!d || typeof d.getHours !== "function") return null;
+      const base = d.getHours() * 60 + d.getMinutes();
+      const off = clampPowerOffset(offset);
+      return mod1440(dir === "sebelum" ? (base - off) : (base + off));
+    }
+    function getPowerWindows(p) {
+      const cfg = p || DEFAULTS.power;
+      const out = [];
+      if (cfg.scheduleMode === "clock") {
+        const s = parseHHMMToMin(cfg.clockOn);
+        const e = parseHHMMToMin(cfg.clockOff);
+        if (s !== null && e !== null) out.push({ label: "Jam Tetap", start: s, end: e });
+        return out;
+      }
+      const s1 = getPrayerRefMin(cfg.on1Ref || "Subuh", cfg.on1Dir || "sebelum", cfg.on1Offset);
+      const e1 = getPrayerRefMin(cfg.off1Ref || "Isya", cfg.off1Dir || "sesudah", cfg.off1Offset);
+      if (s1 !== null && e1 !== null) out.push({ label: "Jadwal 1", start: s1, end: e1 });
+      if (cfg.slot2Enabled) {
+        const s2 = getPrayerRefMin(cfg.on2Ref || "Dzuhur", cfg.on2Dir || "sebelum", cfg.on2Offset);
+        const e2 = getPrayerRefMin(cfg.off2Ref || "Isya", cfg.off2Dir || "sesudah", cfg.off2Offset);
+        if (s2 !== null && e2 !== null) out.push({ label: "Jadwal 2", start: s2, end: e2 });
+      }
+      return out;
+    }
+    function isInMinWindow(nowMin, startMin, endMin) {
+      if (startMin === endMin) return true;
+      if (startMin < endMin) return nowMin >= startMin && nowMin < endMin;
+      return nowMin >= startMin || nowMin < endMin;
+    }
+    function computeNextOnMin(nowMin, windows) {
+      if (!windows || !windows.length) return null;
+      let best = null;
+      for (const w of windows) {
+        let diff = mod1440(w.start - nowMin);
+        if (diff === 0) diff = 1440;
+        if (!best || diff < best.diff) best = { min: w.start, diff, label: w.label };
+      }
+      return best;
+    }
+    function evalPowerSchedule(now) {
+      const cfg = (typeof state !== "undefined" && state.power) ? state.power : DEFAULTS.power;
+      const windows = getPowerWindows(cfg);
+      const curNow = now || new Date();
+      const nowMin = curNow.getHours() * 60 + curNow.getMinutes();
+      let scheduledOn = true;
+      let reason = "Jadwal otomatis nonaktif — layar selalu ON.";
+      if (cfg.scheduleEnabled && windows.length) {
+        scheduledOn = windows.some(w => isInMinWindow(nowMin, w.start, w.end));
+        reason = scheduledOn ? "Berada dalam jam aktif terjadwal." : "Di luar jam aktif — mode siaga (OFF).";
+      } else if (cfg.scheduleEnabled && !windows.length) {
+        reason = "Jadwal belum valid — layar dibiarkan ON.";
+      }
+      if (scheduledOn && powerOverrideStartedOff) {
+        powerOverrideOn = false;
+        powerOverrideStartedOff = false;
+      }
+      let effectiveOn = scheduledOn;
+      let isTestOff = false;
+      let isOverride = false;
+      if (powerPreviewOff) {
+        effectiveOn = false;
+        isTestOff = true;
+        reason = "Mode Tes Layar OFF sedang aktif.";
+      } else if (typeof previewMode !== "undefined" && previewMode) {
+        effectiveOn = true;
+        reason = "Preview mode sholat aktif — layar tetap ON.";
+      } else if (powerOverrideOn && !scheduledOn) {
+        effectiveOn = true;
+        isOverride = true;
+        reason = "Dinyalakan sementara (Override manual).";
+      }
+      const nextOn = (!scheduledOn || isTestOff) && windows.length ? computeNextOnMin(nowMin, windows) : null;
+      const nextOnText = nextOn ? (fmtMinHHMM(nextOn.min) + " (" + nextOn.label + ")") : "";
+      return {
+        enabled: !!cfg.scheduleEnabled,
+        mode: cfg.scheduleMode === "clock" ? "clock" : "prayer",
+        offDisplay: cfg.offDisplay === "jam" ? "jam" : "hitam",
+        windows,
+        scheduledOn,
+        effectiveOn,
+        reason,
+        nextOnText,
+        isOverride,
+        isTestOff
+      };
+    }
+    function isPowerKeepAwakeAllowed() {
+      const cfg = (typeof state !== "undefined" && state.power) ? state.power : DEFAULTS.power;
+      if (cfg && cfg.keepAwake === false) return false;
+      if (isPowerOffActive) return false;
+      return true;
+    }
+    function releaseKeepAwake() {
+      if (wakeLockSentinel) {
+        const s = wakeLockSentinel;
+        wakeLockSentinel = null;
+        try { s.release().catch(() => { }); } catch (e) { }
+      }
+      stopNoSleepFallback();
+    }
+    function revealPowerControls(ms) {
+      const ov = $("#powerOffOverlay");
+      if (!ov || ov.hidden) return;
+      ov.classList.add("po-show");
+      clearTimeout(poRevealTimer);
+      poRevealTimer = setTimeout(() => ov.classList.remove("po-show"), ms || 4500);
+    }
+    function updatePowerUI(st) {
+      const cfg = (typeof state !== "undefined" && state.power) ? state.power : DEFAULTS.power;
+      const status = st || evalPowerSchedule(new Date());
+      const pWrap = $("#powerPrayerWrap");
+      const cWrap = $("#powerClockWrap");
+      const s2Wrap = $("#powerSlot2Wrap");
+      if (pWrap) pWrap.hidden = (cfg.scheduleMode === "clock");
+      if (cWrap) cWrap.hidden = (cfg.scheduleMode !== "clock");
+      if (s2Wrap) {
+        const on2 = !!cfg.slot2Enabled;
+        s2Wrap.style.opacity = on2 ? "1" : "0.5";
+        s2Wrap.querySelectorAll("input,select").forEach(el => { el.disabled = !on2; });
+      }
+      const sumEl = $("#powerPrayerSummary");
+      if (sumEl) {
+        const pWin = getPowerWindows(merge(cfg, { scheduleMode: "prayer" }));
+        sumEl.textContent = pWin.length
+          ? ("Perkiraan jam aktif hari ini: " + pWin.map(w => w.label + " " + fmtMinHHMM(w.start) + "–" + fmtMinHHMM(w.end)).join("  |  "))
+          : "Menunggu jadwal sholat untuk menghitung jam aktif hari ini.";
+      }
+      const badge = $("#powerStatusBadge");
+      const txt = $("#powerStatusText");
+      const detail = $("#powerStatusDetail");
+      if (badge) {
+        badge.classList.remove("is-on", "is-off", "is-override");
+        if (status.isTestOff) { badge.classList.add("is-off"); badge.textContent = "TES OFF"; }
+        else if (!status.effectiveOn) { badge.classList.add("is-off"); badge.textContent = "OFF / SIAGA"; }
+        else if (status.isOverride) { badge.classList.add("is-override"); badge.textContent = "OVERRIDE ON"; }
+        else { badge.classList.add("is-on"); badge.textContent = "ON"; }
+      }
+      if (txt) txt.textContent = status.reason;
+      if (detail) {
+        const parts = [];
+        if (status.enabled && status.windows.length) {
+          parts.push("Jadwal aktif: " + status.windows.map(w => w.label + " " + fmtMinHHMM(w.start) + "–" + fmtMinHHMM(w.end)).join(" | "));
+        }
+        if (status.nextOnText && (!status.scheduledOn || (status.isTestOff && status.enabled))) {
+          parts.push("Menyala kembali pukul " + status.nextOnText);
+        }
+        detail.textContent = parts.join(" • ");
+      }
+      const wakeBtn = $("#btnPowerWakeNow");
+      const autoBtn = $("#btnPowerAuto");
+      if (wakeBtn) wakeBtn.disabled = status.scheduledOn && !status.isTestOff;
+      if (autoBtn) autoBtn.disabled = !status.isOverride && !status.isTestOff;
+    }
+    function applyPowerState(now) {
+      const curNow = now || new Date();
+      const cfg = (typeof state !== "undefined" && state.power) ? state.power : DEFAULTS.power;
+      const st = evalPowerSchedule(curNow);
+      const ov = $("#powerOffOverlay");
+      if (ov) {
+        ov.hidden = st.effectiveOn;
+        ov.dataset.offDisplay = st.offDisplay;
+        const poClk = $("#poClock");
+        const poLbl = $("#poLabel");
+        const poNext = $("#poNextOn");
+        const poExit = $("#btnPoExitTest");
+        if (poClk) poClk.textContent = pad(curNow.getHours()) + ":" + pad(curNow.getMinutes());
+        if (poLbl) poLbl.textContent = st.isTestOff ? "Mode Tes Layar OFF / Siaga" : "Layar dalam mode siaga (OFF)";
+        if (poNext) {
+          if (st.isTestOff && !st.enabled) poNext.textContent = "Ketuk layar lalu tekan × Akhiri Tes untuk kembali.";
+          else if (st.nextOnText) poNext.textContent = "Jadwal menyala kembali: " + st.nextOnText;
+          else poNext.textContent = "Ketuk layar untuk membuka kontrol.";
+        }
+        if (poExit) poExit.hidden = !st.isTestOff;
+      }
+      if (!st.effectiveOn && !isPowerOffActive) {
+        isPowerOffActive = true;
+        if (cfg.autoMuteWhenOff !== false) {
+          stopActiveBeeps();
+          clearYtWatchers();
+          const vp = $("#mediaViewport");
+          if (vp) vp.innerHTML = "";
+        }
+        releaseKeepAwake();
+        if (st.isTestOff) revealPowerControls(5000);
+      } else if (st.effectiveOn && isPowerOffActive) {
+        isPowerOffActive = false;
+        if (ov) ov.classList.remove("po-show");
+        clearTimeout(poRevealTimer);
+        if (typeof getMode === "function") prevMode = getMode(curNow).mode;
+        const vp = $("#mediaViewport");
+        if (cfg.autoMuteWhenOff !== false || (vp && !vp.innerHTML.trim())) {
+          buildSlides();
+        }
+        ensureKeepAwake();
+      }
+      if (typeof drawer === "undefined" || !drawer || drawer.classList.contains("open")) {
+        updatePowerUI(st);
+      }
+      return st;
+    }
+    function tryAutoFullscreen() {
+      const cfg = (typeof state !== "undefined" && state.power) ? state.power : DEFAULTS.power;
+      if (!cfg || !cfg.autoFullscreen) return;
+      if (isFullscreenActive()) { autoFsDone = true; return; }
+      const attempt = () => {
+        if (autoFsDone || !state.power || !state.power.autoFullscreen) return;
+        if (isFullscreenActive()) { autoFsDone = true; return; }
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (typeof req === "function") {
+          try {
+            const pr = req.call(el);
+            if (pr && typeof pr.then === "function") {
+              pr.then(() => { autoFsDone = true; }).catch(() => { });
+            } else { autoFsDone = true; }
+          } catch (e) { }
+        }
+      };
+      attempt();
+      const onFirst = () => {
+        if (!autoFsDone) attempt();
+        if (autoFsDone || !state.power || !state.power.autoFullscreen) {
+          ["pointerdown", "touchstart", "keydown"].forEach(ev => document.removeEventListener(ev, onFirst));
+        }
+      };
+      ["pointerdown", "touchstart", "keydown"].forEach(ev => document.addEventListener(ev, onFirst, { passive: true }));
+    }
+
+    (function bindPowerOverlay() {
+      const ov = $("#powerOffOverlay");
+      if (ov) {
+        ov.addEventListener("pointermove", e => {
+          if (e.pointerType === "mouse") revealPowerControls(3500);
+        }, { passive: true });
+        ov.addEventListener("click", e => {
+          if (e.target.closest(".po-controls")) return;
+          revealPowerControls(5000);
+        });
+        ov.addEventListener("touchstart", e => {
+          if (e.target.closest(".po-controls")) return;
+          revealPowerControls(5000);
+        }, { passive: true });
+      }
+      const btnPoWake = $("#btnPoWake");
+      if (btnPoWake) btnPoWake.addEventListener("click", () => {
+        powerPreviewOff = false;
+        const cur = evalPowerSchedule(new Date());
+        powerOverrideOn = !cur.scheduledOn;
+        powerOverrideStartedOff = !cur.scheduledOn;
+        applyPowerState(new Date());
+        toast("Layar dinyalakan sementara (Override)");
+      });
+      const btnPoAdmin = $("#btnPoAdmin");
+      if (btnPoAdmin) btnPoAdmin.addEventListener("click", () => {
+        const b = $("#btnAdmin");
+        if (b) b.click();
+      });
+      const btnPoExitTest = $("#btnPoExitTest");
+      if (btnPoExitTest) btnPoExitTest.addEventListener("click", () => {
+        powerPreviewOff = false;
+        applyPowerState(new Date());
+        toast("Tes layar OFF diakhiri");
+      });
+    })();
+
     async function ensureKeepAwake() {
+      if (!isPowerKeepAwakeAllowed()) return;
       if (document.visibilityState !== "visible") return;
       if ("wakeLock" in navigator && navigator.wakeLock && typeof navigator.wakeLock.request === "function") {
         if (wakeLockSentinel && !wakeLockSentinel.released) return;
@@ -10797,7 +12127,7 @@
           stopNoSleepFallback();
           sentinel.addEventListener("release", () => {
             if (wakeLockSentinel === sentinel) wakeLockSentinel = null;
-            if (document.visibilityState === "visible") setTimeout(ensureKeepAwake, 1000);
+            if (document.visibilityState === "visible" && isPowerKeepAwakeAllowed()) setTimeout(ensureKeepAwake, 1000);
           });
         } catch (e) {
           startNoSleepFallback();
@@ -10826,8 +12156,843 @@
     });
     setInterval(ensureKeepAwake, 60000);
 
+    /* ---------- offline QR Code encoder (ISO/IEC 18004, Byte Mode, EC Level M, V1–V14) ---------- */
+    const QR_GF_EXP = new Uint8Array(512);
+    const QR_GF_LOG = new Uint8Array(256);
+    (function initQrGf() {
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        QR_GF_EXP[i] = x;
+        QR_GF_LOG[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) QR_GF_EXP[i] = QR_GF_EXP[i - 255];
+    })();
+    function qrGfMul(a, b) {
+      return (a === 0 || b === 0) ? 0 : QR_GF_EXP[QR_GF_LOG[a] + QR_GF_LOG[b]];
+    }
+    function qrRsGenPoly(deg) {
+      let poly = [1];
+      for (let i = 0; i < deg; i++) {
+        const next = new Array(poly.length + 1).fill(0);
+        const root = QR_GF_EXP[i];
+        for (let j = 0; j < poly.length; j++) {
+          next[j] ^= poly[j];
+          next[j + 1] ^= qrGfMul(poly[j], root);
+        }
+        poly = next;
+      }
+      return poly;
+    }
+    function qrRsRemainder(data, ecLen) {
+      const gen = qrRsGenPoly(ecLen);
+      const rem = new Uint8Array(ecLen);
+      for (let i = 0; i < data.length; i++) {
+        const factor = data[i] ^ rem[0];
+        for (let j = 0; j < ecLen - 1; j++) rem[j] = rem[j + 1];
+        rem[ecLen - 1] = 0;
+        if (factor !== 0) {
+          for (let j = 0; j < ecLen; j++) rem[j] ^= qrGfMul(gen[j + 1], factor);
+        }
+      }
+      return rem;
+    }
+    // [totalCW, ecPerBlock, g1Blocks, g1DataCW, g2Blocks, g2DataCW, alignCenters, remBits]
+    const QR_SPEC_M = [
+      null,
+      [26, 10, 1, 16, 0, 0, [], 0],
+      [44, 16, 1, 28, 0, 0, [6, 18], 7],
+      [70, 26, 1, 44, 0, 0, [6, 22], 7],
+      [100, 18, 2, 32, 0, 0, [6, 26], 7],
+      [134, 24, 2, 43, 0, 0, [6, 30], 7],
+      [172, 16, 4, 27, 0, 0, [6, 34], 7],
+      [196, 18, 4, 31, 0, 0, [6, 22, 38], 0],
+      [242, 22, 2, 38, 2, 39, [6, 24, 42], 0],
+      [292, 22, 3, 36, 2, 37, [6, 26, 46], 0],
+      [346, 26, 4, 43, 1, 44, [6, 28, 50], 0],
+      [404, 30, 1, 50, 4, 51, [6, 30, 54], 0],
+      [466, 22, 6, 36, 2, 37, [6, 32, 58], 0],
+      [532, 22, 8, 37, 1, 38, [6, 34, 62], 0],
+      [581, 24, 4, 40, 5, 41, [6, 26, 46, 66], 3]
+    ];
+    function qrBchFormat(mask) {
+      const data = mask & 7; // EC level M = 00 -> (0 << 3) | mask
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) {
+        if (rem & (1 << i)) rem ^= 0x537 << (i - 10);
+      }
+      return ((data << 10) | rem) ^ 0x5412;
+    }
+    function qrBchVersion(ver) {
+      let rem = ver << 12;
+      for (let i = 17; i >= 12; i--) {
+        if (rem & (1 << i)) rem ^= 0x1f25 << (i - 12);
+      }
+      return (ver << 12) | rem;
+    }
+    function qrMaskCond(mask, r, c) {
+      switch (mask) {
+        case 0: return ((r + c) & 1) === 0;
+        case 1: return (r & 1) === 0;
+        case 2: return (c % 3) === 0;
+        case 3: return ((r + c) % 3) === 0;
+        case 4: return ((Math.floor(r / 2) + Math.floor(c / 3)) & 1) === 0;
+        case 5: return ((r * c) % 2) + ((r * c) % 3) === 0;
+        case 6: return ((((r * c) % 2) + ((r * c) % 3)) & 1) === 0;
+        default: return ((((r + c) % 2) + ((r * c) % 3)) & 1) === 0;
+      }
+    }
+    function qrPenalty(mat, size) {
+      let score = 0;
+      // Rule 1: runs >= 5
+      for (let r = 0; r < size; r++) {
+        let runColor = mat[r][0], runLen = 1;
+        for (let c = 1; c < size; c++) {
+          if (mat[r][c] === runColor) { runLen++; }
+          else { if (runLen >= 5) score += 3 + (runLen - 5); runColor = mat[r][c]; runLen = 1; }
+        }
+        if (runLen >= 5) score += 3 + (runLen - 5);
+      }
+      for (let c = 0; c < size; c++) {
+        let runColor = mat[0][c], runLen = 1;
+        for (let r = 1; r < size; r++) {
+          if (mat[r][c] === runColor) { runLen++; }
+          else { if (runLen >= 5) score += 3 + (runLen - 5); runColor = mat[r][c]; runLen = 1; }
+        }
+        if (runLen >= 5) score += 3 + (runLen - 5);
+      }
+      // Rule 2: 2x2 blocks
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const v = mat[r][c];
+          if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) score += 3;
+        }
+      }
+      // Rule 3: finder-like pattern 1:1:3:1:1 with 4 light modules
+      const p1 = [1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0];
+      const p2 = [0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c <= size - 11; c++) {
+          let m1 = true, m2 = true;
+          for (let k = 0; k < 11; k++) {
+            const v = mat[r][c + k];
+            if (v !== p1[k]) m1 = false;
+            if (v !== p2[k]) m2 = false;
+            if (!m1 && !m2) break;
+          }
+          if (m1 || m2) score += 40;
+        }
+      }
+      for (let c = 0; c < size; c++) {
+        for (let r = 0; r <= size - 11; r++) {
+          let m1 = true, m2 = true;
+          for (let k = 0; k < 11; k++) {
+            const v = mat[r + k][c];
+            if (v !== p1[k]) m1 = false;
+            if (v !== p2[k]) m2 = false;
+            if (!m1 && !m2) break;
+          }
+          if (m1 || m2) score += 40;
+        }
+      }
+      // Rule 4: dark balance
+      let dark = 0;
+      for (let r = 0; r < size; r++) for (let c = 0; c < size; c++) dark += mat[r][c];
+      const total = size * size;
+      const pct = (dark * 100) / total;
+      score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+      return score;
+    }
+    function qrEncodeMatrix(text) {
+      const bytes = new TextEncoder().encode(String(text || ""));
+      let ver = 0;
+      for (let v = 1; v < QR_SPEC_M.length; v++) {
+        const sp = QR_SPEC_M[v];
+        const dataCap = sp[2] * sp[3] + sp[4] * sp[5];
+        const countBits = v <= 9 ? 8 : 16;
+        if (4 + countBits + bytes.length * 8 <= dataCap * 8) { ver = v; break; }
+      }
+      if (!ver) throw new Error("Data terlalu panjang untuk QR Code (maks 362 byte)");
+      const sp = QR_SPEC_M[ver];
+      const ecLen = sp[1], g1B = sp[2], g1D = sp[3], g2B = sp[4], g2D = sp[5], aligns = sp[6];
+      const dataCap = g1B * g1D + g2B * g2D;
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); };
+      pushBits(0b0100, 4);
+      pushBits(bytes.length, ver <= 9 ? 8 : 16);
+      for (let i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+      const maxBits = dataCap * 8;
+      const term = Math.min(4, maxBits - bits.length);
+      for (let i = 0; i < term; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const dataCW = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0;
+        for (let k = 0; k < 8; k++) b = (b << 1) | bits[i + k];
+        dataCW.push(b);
+      }
+      let padByte = 0xec;
+      while (dataCW.length < dataCap) {
+        dataCW.push(padByte);
+        padByte = padByte === 0xec ? 0x11 : 0xec;
+      }
+      // Split into RS blocks & interleave
+      const blocks = [];
+      let pos = 0;
+      for (let i = 0; i < g1B; i++) {
+        const d = dataCW.slice(pos, pos + g1D); pos += g1D;
+        blocks.push({ d, e: qrRsRemainder(d, ecLen) });
+      }
+      for (let i = 0; i < g2B; i++) {
+        const d = dataCW.slice(pos, pos + g2D); pos += g2D;
+        blocks.push({ d, e: qrRsRemainder(d, ecLen) });
+      }
+      const stream = [];
+      const maxD = Math.max(g1D, g2D);
+      for (let i = 0; i < maxD; i++) for (const b of blocks) if (i < b.d.length) stream.push(b.d[i]);
+      for (let i = 0; i < ecLen; i++) for (const b of blocks) stream.push(b.e[i]);
+
+      const size = 17 + 4 * ver;
+      const base = Array.from({ length: size }, () => new Uint8Array(size));
+      const isFunc = Array.from({ length: size }, () => new Uint8Array(size));
+      const setF = (r, c, v) => { base[r][c] = v ? 1 : 0; isFunc[r][c] = 1; };
+      const drawFinder = (tr, tc) => {
+        for (let dr = -1; dr <= 7; dr++) {
+          for (let dc = -1; dc <= 7; dc++) {
+            const r = tr + dr, c = tc + dc;
+            if (r < 0 || r >= size || c < 0 || c >= size) continue;
+            const inOuter = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+            const dark = inOuter && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4));
+            setF(r, c, dark ? 1 : 0);
+          }
+        }
+      };
+      drawFinder(0, 0);
+      drawFinder(0, size - 7);
+      drawFinder(size - 7, 0);
+      // Alignment patterns
+      for (let i = 0; i < aligns.length; i++) {
+        for (let j = 0; j < aligns.length; j++) {
+          const ar = aligns[i], ac = aligns[j];
+          if (isFunc[ar][ac]) continue;
+          for (let dr = -2; dr <= 2; dr++) {
+            for (let dc = -2; dc <= 2; dc++) {
+              const dark = Math.max(Math.abs(dr), Math.abs(dc)) !== 1;
+              setF(ar + dr, ac + dc, dark ? 1 : 0);
+            }
+          }
+        }
+      }
+      // Timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        if (!isFunc[6][i]) setF(6, i, (i & 1) === 0 ? 1 : 0);
+        if (!isFunc[i][6]) setF(i, 6, (i & 1) === 0 ? 1 : 0);
+      }
+      // Reserve format info + fixed dark module
+      for (let i = 0; i < 9; i++) {
+        if (!isFunc[8][i]) setF(8, i, 0);
+        if (!isFunc[i][8]) setF(i, 8, 0);
+      }
+      for (let i = 0; i < 8; i++) {
+        setF(8, size - 1 - i, 0);
+        setF(size - 1 - i, 8, 0);
+      }
+      setF(size - 8, 8, 1);
+      // Version info (V >= 7)
+      if (ver >= 7) {
+        const vb = qrBchVersion(ver);
+        for (let i = 0; i < 18; i++) {
+          const bit = (vb >>> i) & 1;
+          const a = size - 11 + (i % 3);
+          const b = Math.floor(i / 3);
+          setF(b, a, bit);
+          setF(a, b, bit);
+        }
+      }
+      // Data placement zigzag
+      let bitIdx = 0;
+      const totalDataBits = stream.length * 8;
+      let upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const r = upward ? (size - 1 - step) : step;
+          for (let dx = 0; dx < 2; dx++) {
+            const c = col - dx;
+            if (isFunc[r][c]) continue;
+            let bit = 0;
+            if (bitIdx < totalDataBits) {
+              bit = (stream[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1;
+              bitIdx++;
+            }
+            base[r][c] = bit;
+          }
+        }
+        upward = !upward;
+      }
+      const applyFormat = (mat, mask) => {
+        const fb = qrBchFormat(mask);
+        for (let i = 0; i <= 5; i++) mat[i][8] = (fb >>> i) & 1;
+        mat[7][8] = (fb >>> 6) & 1;
+        mat[8][8] = (fb >>> 7) & 1;
+        mat[8][7] = (fb >>> 8) & 1;
+        for (let i = 9; i < 15; i++) mat[8][14 - i] = (fb >>> i) & 1;
+        for (let i = 0; i <= 7; i++) mat[8][size - 1 - i] = (fb >>> i) & 1;
+        for (let i = 8; i < 15; i++) mat[size - 15 + i][8] = (fb >>> i) & 1;
+        mat[size - 8][8] = 1;
+      };
+      let bestMat = null, bestScore = Infinity, bestMask = 0;
+      for (let mask = 0; mask < 8; mask++) {
+        const cand = base.map((row, r) => {
+          const out = new Uint8Array(row);
+          for (let c = 0; c < size; c++) {
+            if (!isFunc[r][c] && qrMaskCond(mask, r, c)) out[c] ^= 1;
+          }
+          return out;
+        });
+        applyFormat(cand, mask);
+        const sc = qrPenalty(cand, size);
+        if (sc < bestScore) { bestScore = sc; bestMat = cand; bestMask = mask; }
+      }
+      return { ver, size, mask: bestMask, modules: bestMat };
+    }
+    function qrRenderCanvas(text, sizePx, quietModules) {
+      const qr = qrEncodeMatrix(text);
+      const q = typeof quietModules === "number" ? quietModules : 4;
+      const total = qr.size + q * 2;
+      const scale = Math.max(2, Math.floor((sizePx || 240) / total));
+      const dim = total * scale;
+      const cv = document.createElement("canvas");
+      cv.width = dim;
+      cv.height = dim;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, dim, dim);
+      ctx.fillStyle = "#000000";
+      for (let r = 0; r < qr.size; r++) {
+        for (let c = 0; c < qr.size; c++) {
+          if (qr.modules[r][c]) ctx.fillRect((c + q) * scale, (r + q) * scale, scale, scale);
+        }
+      }
+      return cv;
+    }
+    function qrDownloadPng(text, filename, title, subtitle) {
+      try {
+        const qrCv = qrRenderCanvas(text, 520, 4);
+        const padX = 36, topPad = title ? 68 : 28, botPad = subtitle ? 56 : 28;
+        const out = document.createElement("canvas");
+        out.width = qrCv.width + padX * 2;
+        out.height = qrCv.height + topPad + botPad;
+        const ctx = out.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.fillStyle = "#0f172a";
+        ctx.textAlign = "center";
+        if (title) {
+          ctx.font = "700 24px sans-serif";
+          ctx.fillText(String(title).slice(0, 48), out.width / 2, 42);
+        }
+        ctx.drawImage(qrCv, padX, topPad);
+        if (subtitle) {
+          ctx.fillStyle = "#334155";
+          ctx.font = "600 16px monospace";
+          const sub = String(subtitle);
+          ctx.fillText(sub.length > 52 ? (sub.slice(0, 50) + "…") : sub, out.width / 2, topPad + qrCv.height + 34);
+        }
+        const a = document.createElement("a");
+        a.href = out.toDataURL("image/png");
+        a.download = filename || "barcode-masjid.png";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast("Barcode PNG diunduh");
+      } catch (err) {
+        toast((err && err.message) || "Gagal membuat PNG barcode");
+      }
+    }
+
+    /* ---------- Wi-Fi / Hotspot / Tethering barcode state (local-only for privacy) ---------- */
+    const LAN_WIFI_KEY = "damLanWifiV1";
+    const LAN_CUSTOM_URL_KEY = "damLanCustomUrlV1";
+    const LAN_WIFI_LABELS = {
+      wifi: "Scan untuk Sambung Wi-Fi",
+      hotspot: "Scan untuk Sambung Hotspot Data",
+      tethering: "Scan untuk Sambung Tethering Wi-Fi",
+      usb: "Tethering USB (Tanpa Barcode Wi-Fi)"
+    };
+    let qrZoomState = { tab: "admin", idx: 0, useDetected: false };
+    function loadLanCustomUrl() {
+      try { return String(localStorage.getItem(LAN_CUSTOM_URL_KEY) || "").trim(); } catch (e) { return ""; }
+    }
+    let lanCustomUrl = loadLanCustomUrl();
+    function saveLanCustomUrl(val) {
+      lanCustomUrl = String(val || "").trim();
+      try {
+        if (lanCustomUrl) localStorage.setItem(LAN_CUSTOM_URL_KEY, lanCustomUrl);
+        else localStorage.removeItem(LAN_CUSTOM_URL_KEY);
+      } catch (e) { }
+    }
+    function normalizeEditableUrl(raw, wantAdmin) {
+      let s = String(raw || "").trim();
+      if (!s) return "";
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(s)) s = "http://" + s;
+      try {
+        const u = new URL(s);
+        if (u.protocol !== "http:" && u.protocol !== "https:") return "";
+        if (!u.pathname || u.pathname === "/") u.pathname = "/index.html";
+        if (wantAdmin) {
+          if (!u.searchParams.has("admin")) u.searchParams.set("admin", "1");
+        } else {
+          u.searchParams.delete("admin");
+        }
+        return u.toString();
+      } catch (e) {
+        return "";
+      }
+    }
+    function loadLanWifi() {
+      const def = { mode: "wifi", ssid: "", pass: "", enc: "WPA", hidden: false };
+      try {
+        const raw = localStorage.getItem(LAN_WIFI_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") return Object.assign(def, p);
+        }
+      } catch (e) { }
+      return def;
+    }
+    let lanWifiCfg = loadLanWifi();
+    function saveLanWifi() {
+      try { localStorage.setItem(LAN_WIFI_KEY, JSON.stringify(lanWifiCfg)); } catch (e) { }
+    }
+    function escapeWifiQrField(val) {
+      return String(val || "").replace(/([\\;,:"])/g, "\\$1");
+    }
+    function buildWifiQrString(cfg) {
+      const c = cfg || lanWifiCfg;
+      if (!c || c.mode === "usb") return "";
+      const ssid = String(c.ssid || "").trim();
+      if (!ssid) return "";
+      const enc = ["WPA", "WEP", "nopass"].includes(c.enc) ? c.enc : "WPA";
+      const pass = enc === "nopass" ? "" : String(c.pass || "");
+      const hid = c.hidden ? "true" : "false";
+      return "WIFI:T:" + enc + ";S:" + escapeWifiQrField(ssid) + ";P:" + escapeWifiQrField(pass) + ";H:" + hid + ";;";
+    }
+    function getLanPrimaryUrls(idx, ignoreCustom) {
+      if (!ignoreCustom && lanCustomUrl) {
+        const adminUrl = normalizeEditableUrl(lanCustomUrl, true);
+        const displayUrl = normalizeEditableUrl(lanCustomUrl, false);
+        if (adminUrl) return { adminUrl, displayUrl: displayUrl || adminUrl, isCustom: true };
+      }
+      const urls = (lanInfo.active && Array.isArray(lanInfo.urls) && lanInfo.urls.length)
+        ? lanInfo.urls
+        : (/^https?:$/i.test(location.protocol) ? [location.origin + "/index.html?admin=1"] : []);
+      const dUrls = (lanInfo.active && Array.isArray(lanInfo.displayUrls) && lanInfo.displayUrls.length)
+        ? lanInfo.displayUrls
+        : urls.map(u => u.replace("?admin=1", ""));
+      const i = Math.min(Math.max(0, Number(idx) || 0), Math.max(0, urls.length - 1));
+      return { adminUrl: urls[i] || "", displayUrl: dUrls[i] || "", isCustom: false };
+    }
+    function renderLanLinkQR() {
+      const box = $("#lanLinkQrBox");
+      const meta = $("#lanLinkQrMeta");
+      const inp = $("#lanCustomUrl");
+      const hint = $("#lanLinkHint");
+      const { adminUrl, isCustom } = getLanPrimaryUrls(0, false);
+      if (inp && document.activeElement !== inp) {
+        inp.value = isCustom ? lanCustomUrl : adminUrl;
+      }
+      const invalidCustom = !!lanCustomUrl && !normalizeEditableUrl(lanCustomUrl, true);
+      const isLocalhost = /^https?:\/\/(localhost|127\.0\.0\.1|0\.0\.0\.0)(:|\/|$)/i.test(adminUrl);
+      if (box) {
+        box.innerHTML = "";
+        if (invalidCustom) {
+          box.textContent = "Format link belum valid. Contoh: http://192.168.1.10:8080/index.html?admin=1";
+        } else if (!adminUrl) {
+          box.textContent = "Jalankan Jalankan_Layar_Masjid.bat atau ketik link website di kolom samping.";
+        } else {
+          try { box.appendChild(qrRenderCanvas(adminUrl, 220, 4)); }
+          catch (err) { box.textContent = (err && err.message) || "Gagal membuat barcode."; }
+        }
+      }
+      if (meta) {
+        meta.textContent = invalidCustom ? "" : (adminUrl || "");
+      }
+      if (hint) {
+        if (invalidCustom) {
+          hint.innerHTML = "Format URL belum valid — contoh: <code>http://192.168.1.10:8080/index.html?admin=1</code>.";
+        } else if (isLocalhost) {
+          hint.innerHTML = "<b>Perhatian:</b> alamat <code>localhost</code> hanya bisa dibuka di PC ini. Jalankan <code>Jalankan_Layar_Masjid.bat</code> atau ketik IP Wi-Fi/Hotspot PC (mis. <code>http://192.168.1.10:8080/index.html?admin=1</code>) agar HP bisa membuka &amp; mengedit.";
+        } else {
+          hint.innerHTML = "Saat discan kamera HP dalam Wi-Fi / Hotspot / Tethering yang sama, <b>link website langsung muncul</b> untuk dibuka dan masuk ke menu edit pengaturan." + (isCustom ? " (Memakai link edit manual — klik <b>Pakai IP Otomatis</b> untuk kembali.)" : "");
+        }
+      }
+      const disableActions = invalidCustom || !adminUrl;
+      ["btnLanLinkCopy", "btnLanLinkOpen", "btnLanLinkZoom", "btnLanLinkZoom2", "btnLanLinkDownload"].forEach(id => {
+        const b = $("#" + id);
+        if (b) b.disabled = disableActions;
+      });
+    }
+    function syncLanWifiInputs() {
+      const m = $("#lanWifiMode"), s = $("#lanWifiSsid"), p = $("#lanWifiPass"), e = $("#lanWifiEnc"), h = $("#lanWifiHidden");
+      if (m && m.value !== lanWifiCfg.mode) m.value = lanWifiCfg.mode;
+      if (s && document.activeElement !== s && s.value !== lanWifiCfg.ssid) s.value = lanWifiCfg.ssid;
+      if (p && document.activeElement !== p && p.value !== lanWifiCfg.pass) p.value = lanWifiCfg.pass;
+      if (e && e.value !== lanWifiCfg.enc) e.value = lanWifiCfg.enc;
+      if (h) h.checked = !!lanWifiCfg.hidden;
+    }
+    function renderLanWifiQR() {
+      const box = $("#lanWifiQrBox");
+      const title = $("#lanWifiQrTitle");
+      const meta = $("#lanWifiQrMeta");
+      const fields = $("#lanWifiFields");
+      const usbNote = $("#lanUsbNote");
+      const passInp = $("#lanWifiPass");
+      const toggleBtn = $("#btnLanWifiTogglePass");
+      const zoomBtn = $("#btnLanWifiZoom");
+      const dlBtn = $("#btnLanWifiDownload");
+      const mode = ["wifi", "hotspot", "tethering", "usb"].includes(lanWifiCfg.mode) ? lanWifiCfg.mode : "wifi";
+      if (fields) fields.hidden = (mode === "usb");
+      if (usbNote) usbNote.hidden = (mode !== "usb");
+      const noPass = lanWifiCfg.enc === "nopass";
+      if (passInp) passInp.disabled = noPass;
+      if (toggleBtn) toggleBtn.disabled = noPass;
+      if (title) title.textContent = LAN_WIFI_LABELS[mode] || LAN_WIFI_LABELS.wifi;
+      const wifiStr = buildWifiQrString(lanWifiCfg);
+      if (box) {
+        box.innerHTML = "";
+        if (mode === "usb") {
+          box.textContent = "Tethering USB terhubung lewat kabel — tidak memerlukan barcode Wi-Fi. Gunakan barcode Alamat Pengaturan di atas.";
+        } else if (!wifiStr) {
+          box.textContent = "Isi nama jaringan (SSID) untuk membuat barcode.";
+        } else {
+          try {
+            box.appendChild(qrRenderCanvas(wifiStr, 220, 4));
+          } catch (err) {
+            box.textContent = (err && err.message) || "Gagal membuat barcode.";
+          }
+        }
+      }
+      if (meta) {
+        if (mode === "usb") meta.textContent = "";
+        else if (!wifiStr) meta.textContent = "Format standar Android & iPhone (WIFI:T:...).";
+        else meta.textContent = "SSID: " + lanWifiCfg.ssid.trim() + " • " + (noPass ? "Terbuka" : lanWifiCfg.enc) + (lanWifiCfg.hidden ? " • Hidden" : "");
+      }
+      if (zoomBtn) zoomBtn.disabled = !wifiStr;
+      if (dlBtn) dlBtn.disabled = !wifiStr;
+    }
+    function renderQrZoom() {
+      const grid = $("#qrZoomGrid");
+      const heading = $("#qrZoomHeading");
+      const dlBtn = $("#btnQrZoomDownload");
+      if (!grid) return;
+      $$("#qrZoomTabs [data-qr-tab]").forEach(b => b.classList.toggle("active", b.dataset.qrTab === qrZoomState.tab));
+      const { adminUrl, displayUrl } = getLanPrimaryUrls(qrZoomState.idx, qrZoomState.useDetected);
+      const wifiStr = buildWifiQrString(lanWifiCfg);
+      const wifiTitle = LAN_WIFI_LABELS[lanWifiCfg.mode] || "Wi-Fi / Hotspot";
+      const items = [];
+      const addItem = (step, title, sub, dataStr) => {
+        const card = document.createElement("div");
+        card.className = "qr-zoom-item";
+        if (step) {
+          const st = document.createElement("div"); st.className = "qr-zoom-step"; st.textContent = step; card.appendChild(st);
+        }
+        const t = document.createElement("div"); t.className = "qr-zoom-title"; t.textContent = title; card.appendChild(t);
+        if (dataStr) {
+          try { card.appendChild(qrRenderCanvas(dataStr, 360, 4)); }
+          catch (err) {
+            const p = document.createElement("p"); p.textContent = err.message || "Gagal membuat barcode"; card.appendChild(p);
+          }
+        } else {
+          const p = document.createElement("p");
+          p.style.cssText = "color:#64748b;font-size:13px;padding:24px 10px;margin:0";
+          p.textContent = step && step.indexOf("1") >= 0
+            ? "Isi Nama Jaringan (SSID) di bagian Barcode Wi-Fi / Hotspot terlebih dahulu."
+            : "Jalankan Jalankan_Layar_Masjid.bat agar alamat IP server lokal terdeteksi.";
+          card.appendChild(p);
+        }
+        if (sub) {
+          const s = document.createElement("div"); s.className = "qr-zoom-sub"; s.textContent = sub; card.appendChild(s);
+        }
+        grid.appendChild(card);
+        items.push({ title, sub, dataStr });
+      };
+      grid.innerHTML = "";
+      if (qrZoomState.tab === "wifi") {
+        if (heading) heading.textContent = "Barcode " + wifiTitle;
+        addItem("Langkah 1", wifiTitle, wifiStr ? ("SSID: " + lanWifiCfg.ssid.trim()) : "", wifiStr);
+      } else if (qrZoomState.tab === "admin") {
+        if (heading) heading.textContent = "Barcode Pengaturan HP / Laptop";
+        addItem("Pengaturan", "Buka Pengaturan Layar (?admin=1)", adminUrl, adminUrl);
+      } else if (qrZoomState.tab === "display") {
+        if (heading) heading.textContent = "Barcode Layar TV / Monitor";
+        addItem("Layar TV", "Buka Tampilan Jadwal Sholat", displayUrl, displayUrl);
+      } else {
+        if (heading) heading.textContent = "2 Barcode: Link Pengaturan & Sambung Wi-Fi";
+        addItem("Langkah 1 — Buka & Edit Pengaturan", "Link Website Pengaturan (?admin=1)", adminUrl, adminUrl);
+        addItem("Langkah 2 — Opsional Sambung Wi-Fi", wifiTitle, wifiStr ? ("SSID: " + lanWifiCfg.ssid.trim()) : "", wifiStr);
+      }
+      if (dlBtn) dlBtn.disabled = !items.some(it => !!it.dataStr);
+    }
+    function openQrZoom(tab, idx, useDetected) {
+      qrZoomState = { tab: tab || "admin", idx: Number(idx) || 0, useDetected: !!useDetected };
+      const modal = $("#qrZoomModal");
+      if (!modal) return;
+      renderQrZoom();
+      modal.hidden = false;
+    }
+    function closeQrZoom() {
+      const modal = $("#qrZoomModal");
+      if (modal) modal.hidden = true;
+    }
+
     /* ---------- admin auth ---------- */
     const ADMIN_KEY = "damAdminV1";
+    const LAN_TOKEN_KEY = "damLanToken";
+    const LAN_SYNC_KEY = "damLanSyncedAt";
+    const LAN_CLIENT_KEY = "damLanClientId";
+    const LAN_CLIENT_ID = (() => {
+      try {
+        let id = sessionStorage.getItem(LAN_CLIENT_KEY);
+        if (!id) {
+          id = "c_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          sessionStorage.setItem(LAN_CLIENT_KEY, id);
+        }
+        return id;
+      } catch (e) {
+        return "c_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      }
+    })();
+    let lanInfo = { active: false, hasAdmin: false, ips: [], urls: [], displayUrls: [], updatedAt: 0 };
+    let lanPollBusy = false;
+    let lastRemoteEventTs = -1;
+    let lastLanSyncedAt = Number((() => { try { return localStorage.getItem(LAN_SYNC_KEY) || "0"; } catch (e) { return "0"; } })()) || 0;
+    function setLastLanSyncedAt(ts) {
+      lastLanSyncedAt = Number(ts) || 0;
+      try { localStorage.setItem(LAN_SYNC_KEY, String(lastLanSyncedAt)); } catch (e) { }
+    }
+    function getLanToken() { try { return sessionStorage.getItem(LAN_TOKEN_KEY) || ""; } catch (e) { return ""; } }
+    function setLanToken(tok) {
+      try {
+        if (tok) sessionStorage.setItem(LAN_TOKEN_KEY, tok);
+        else sessionStorage.removeItem(LAN_TOKEN_KEY);
+      } catch (e) { }
+    }
+    async function lanApi(path, opts, timeoutMs) {
+      const headers = Object.assign({}, (opts && opts.headers) || {});
+      headers["X-Dam-Client"] = LAN_CLIENT_ID;
+      const tok = getLanToken();
+      if (tok) headers["Authorization"] = "Bearer " + tok;
+      const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      const to = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 6000) : 0;
+      try {
+        const res = await fetch(path, Object.assign({ cache: "no-store" }, opts || {}, {
+          headers,
+          signal: ctrl ? ctrl.signal : undefined
+        }));
+        let data = null;
+        try { data = await res.json(); } catch (e) { }
+        return { ok: res.ok, status: res.status, data };
+      } finally {
+        if (to) clearTimeout(to);
+      }
+    }
+    function handleRemoteEvent(ev) {
+      if (!ev || typeof ev !== "object") return false;
+      const ts = Number(ev.ts) || 0;
+      if (lastRemoteEventTs < 0) {
+        lastRemoteEventTs = ts;
+        return false;
+      }
+      if (ts <= lastRemoteEventTs) return false;
+      lastRemoteEventTs = ts;
+      if (!ev.type || (ev.clientId && ev.clientId === LAN_CLIENT_ID)) return false;
+      const qm = $("#qrZoomModal");
+      const qrOpen = !!(qm && !qm.hidden);
+      const drOpen = !!(typeof drawer !== "undefined" && drawer && drawer.classList.contains("open"));
+      const onJaringanTab = !!document.querySelector('.tab-panel[data-panel="jaringan"].active');
+      const lm = $("#loginModal");
+      const loginOpen = !!(lm && !lm.hidden);
+      if (ev.type === "scan") {
+        if (qrOpen || (drOpen && onJaringanTab)) {
+          closeQrZoom();
+          if (typeof adminSnapshot !== "undefined") adminSnapshot = null;
+          if (typeof closeAdmin === "function") closeAdmin();
+          toast("HP berhasil scan — kembali ke layar utama");
+          return true;
+        }
+        return false;
+      }
+      if (ev.type === "login" || ev.type === "setup") {
+        if (qrOpen || drOpen || loginOpen) {
+          closeQrZoom();
+          if (lm) lm.hidden = true;
+          if (typeof adminSnapshot !== "undefined") adminSnapshot = null;
+          if (typeof closeAdmin === "function") closeAdmin();
+          toast("Admin terhubung dari HP — kembali ke layar utama");
+          return true;
+        }
+        return false;
+      }
+      if (ev.type === "save") {
+        if (qrOpen || drOpen || loginOpen) {
+          closeQrZoom();
+          if (lm) lm.hidden = true;
+          if (typeof adminSnapshot !== "undefined") adminSnapshot = null;
+          if (typeof closeAdmin === "function") closeAdmin();
+          return true;
+        }
+      }
+      return false;
+    }
+    function renderLanUI() {
+      const badge = $("#lanStatusBadge");
+      const txt = $("#lanStatusText");
+      const detail = $("#lanStatusDetail");
+      const list = $("#lanUrlList");
+      const pushBtn = $("#btnLanPushNow");
+      const pullBtn = $("#btnLanPullNow");
+      if (pushBtn) pushBtn.disabled = !lanInfo.active;
+      if (pullBtn) pullBtn.disabled = !lanInfo.active;
+      if (!badge || !txt || !list) return;
+      badge.classList.remove("is-on", "is-off", "is-override");
+      if (!lanInfo.active) {
+        badge.classList.add("is-off");
+        badge.textContent = "MODE LOKAL";
+        if (location.protocol === "file:") {
+          txt.textContent = "Dibuka langsung dari file:// — server Wi-Fi / HP belum aktif.";
+        } else {
+          txt.textContent = "Server sinkronisasi lokal (server_lan.py) belum terdeteksi.";
+        }
+        if (detail) detail.textContent = "Jalankan Jalankan_Layar_Masjid.bat atau Jalankan_Layar_Masjid_Autorun.bat agar HP/laptop satu jaringan bisa membuka dan menyimpan pengaturan.";
+        list.innerHTML = '<div class="lan-url-row"><span class="hint" style="margin:0">Belum ada IP terdeteksi otomatis. Anda tetap bisa mengetik link manual pada kotak di atas untuk membuat barcode.</span></div>';
+        renderLanLinkQR();
+        syncLanWifiInputs();
+        renderLanWifiQR();
+        return;
+      }
+      badge.classList.add("is-on");
+      badge.textContent = "AKTIF";
+      txt.textContent = "Server Wi-Fi / Hotspot / Tethering aktif — pengaturan tersinkron otomatis antar perangkat.";
+      if (detail) {
+        const tsTxt = lanInfo.updatedAt ? ("Terakhir disimpan di server: " + new Date(lanInfo.updatedAt).toLocaleString("id-ID")) : "Belum ada data di server — klik Simpan atau 'Kirim Pengaturan Perangkat Ini ke Server'.";
+        detail.textContent = tsTxt + (lanInfo.hasAdmin ? " • Akun admin server aktif." : " • Akun admin server belum dibuat.");
+      }
+      const urls = Array.isArray(lanInfo.urls) ? lanInfo.urls : [];
+      if (!urls.length) {
+        const fbUrl = location.origin + "/index.html?admin=1";
+        list.innerHTML = '<div class="lan-url-row">'
+          + '<button type="button" class="lan-qr-thumb" data-lan-qr-zoom="admin" data-lan-idx="0" data-lan-detected="1" title="Perbesar Barcode">'
+          + '<span data-lan-qr-slot="' + esc(fbUrl) + '"></span></button>'
+          + '<div style="flex:1 1 260px;min-width:0">'
+          + '<div class="lan-url-text">' + esc(fbUrl) + '</div>'
+          + '<div class="hint" style="margin:4px 0 0">IP jaringan lokal belum terdeteksi — hubungkan ke Wi-Fi / Hotspot lalu klik Muat Ulang, atau ketik link manual di atas.</div>'
+          + '</div></div>';
+      } else {
+        list.innerHTML = urls.map((u, i) => {
+          const dUrl = (lanInfo.displayUrls && lanInfo.displayUrls[i]) ? lanInfo.displayUrls[i] : u.replace("?admin=1", "");
+          return '<div class="lan-url-row">'
+            + '<button type="button" class="lan-qr-thumb" data-lan-qr-zoom="admin" data-lan-idx="' + i + '" data-lan-detected="1" title="Perbesar Barcode Pengaturan">'
+            + '<span data-lan-qr-slot="' + esc(u) + '"></span></button>'
+            + '<div style="flex:1 1 220px;min-width:0">'
+            + '<div class="lan-url-text" style="word-break:normal;overflow-wrap:anywhere">' + esc(u) + '</div>'
+            + '<div class="hint" style="margin:3px 0 0">Layar TV: ' + esc(dUrl) + '</div>'
+            + '<div class="btn-row" style="margin:8px 0 0;gap:6px;flex-wrap:wrap">'
+            + '<button class="btn ghost" type="button" data-lan-use-url="' + esc(u) + '">Pakai di Barcode Utama</button>'
+            + '<button class="btn ghost" type="button" data-lan-copy="' + esc(u) + '">Salin</button>'
+            + '<button class="btn ghost" type="button" data-lan-open="' + esc(u) + '">Buka</button>'
+            + '</div></div></div>';
+        }).join("");
+      }
+      list.querySelectorAll("[data-lan-qr-slot]").forEach(slot => {
+        const val = slot.dataset.lanQrSlot;
+        try { slot.appendChild(qrRenderCanvas(val, 140, 3)); }
+        catch (err) { slot.textContent = "QR"; }
+      });
+      renderLanLinkQR();
+      syncLanWifiInputs();
+      renderLanWifiQR();
+    }
+    async function lanRefreshInfo() {
+      if (!/^https?:$/i.test(location.protocol)) {
+        lanInfo = { active: false, hasAdmin: false, ips: [], urls: [], displayUrls: [], updatedAt: 0 };
+        renderLanUI();
+        return false;
+      }
+      try {
+        const r = await lanApi("./api/info?_=" + Date.now());
+        if (r.ok && r.data && r.data.lanSync) {
+          lanInfo = Object.assign({ active: true }, r.data);
+          if (lastRemoteEventTs < 0 && r.data.remoteEvent) {
+            lastRemoteEventTs = Number(r.data.remoteEvent.ts) || 0;
+          }
+          renderLanUI();
+          return true;
+        }
+      } catch (e) { }
+      lanInfo = { active: false, hasAdmin: false, ips: [], urls: [], displayUrls: [], updatedAt: 0 };
+      renderLanUI();
+      return false;
+    }
+    async function lanPullState(force) {
+      if (!lanInfo.active || lanPollBusy) return false;
+      lanPollBusy = true;
+      try {
+        const since = force ? 0 : lastLanSyncedAt;
+        const r = await lanApi("./api/state?since=" + encodeURIComponent(since) + "&_=" + Date.now());
+        if (r.ok && r.data) {
+          if (r.data.remoteEvent) handleRemoteEvent(r.data.remoteEvent);
+          const drawerNowOpen = !!(typeof drawer !== "undefined" && drawer && drawer.classList.contains("open"));
+          if (r.data.hasData) {
+            lanInfo.updatedAt = Number(r.data.updatedAt) || lanInfo.updatedAt;
+            if ((!drawerNowOpen || force) && r.data.changed && r.data.data && r.data.data.mosque) {
+              const remoteTs = Number(r.data.updatedAt || r.data.data.updatedAt || 0);
+              if (remoteTs > 0 && (remoteTs > lastLanSyncedAt || (force && remoteTs !== lastLanSyncedAt))) {
+                state = merge(DEFAULTS, r.data.data);
+                state.updatedAt = remoteTs;
+                setLastLanSyncedAt(remoteTs);
+                try { localStorage.setItem("damMasjidV1", JSON.stringify(state)); } catch (e) { }
+                if (drawerNowOpen) {
+                  fillScalars(); renderAdminLists();
+                }
+                applySettings(); buildSlides(); fetchTimings();
+                if (!force) toast("Pengaturan diperbarui dari perangkat lain");
+                renderLanUI();
+                return true;
+              }
+            }
+          }
+        }
+      } catch (e) { }
+      finally { lanPollBusy = false; }
+      return false;
+    }
+    async function lanPushState() {
+      if (!lanInfo.active) return { skipped: true };
+      try {
+        const r = await lanApi("./api/state", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ data: state, updatedAt: state.updatedAt || Date.now(), clientId: LAN_CLIENT_ID })
+        }, 25000);
+        if (r.ok && r.data && r.data.ok) {
+          state.updatedAt = Number(r.data.updatedAt) || state.updatedAt;
+          lanInfo.updatedAt = state.updatedAt;
+          setLastLanSyncedAt(state.updatedAt);
+          try { localStorage.setItem("damMasjidV1", JSON.stringify(state)); } catch (e) { }
+          renderLanUI();
+          return { ok: true };
+        }
+        if (r.status === 401) {
+          setLanToken("");
+          return { ok: false, unauth: true, error: (r.data && r.data.error) || "Sesi admin berakhir" };
+        }
+        return { ok: false, error: (r.data && r.data.error) || ("HTTP " + r.status) };
+      } catch (e) {
+        return { ok: false, error: "Gagal terhubung ke server lokal" };
+      }
+    }
     function getAdmin() { try { return JSON.parse(localStorage.getItem(ADMIN_KEY) || "null"); } catch (e) { return null; } }
     async function sha256(text) {
       if (window.crypto && crypto.subtle) {
@@ -10838,16 +13003,21 @@
       for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
       return "fb" + (h >>> 0).toString(16);
     }
-    function isLoggedIn() { return sessionStorage.getItem("damSession") === "1"; }
+    function isLoggedIn() {
+      if (sessionStorage.getItem("damSession") !== "1") return false;
+      if (lanInfo.active && !getLanToken()) return false;
+      return true;
+    }
 
     $("#btnAdmin").addEventListener("click", () => {
       if (isLoggedIn()) { openAdmin(); return; }
       const admin = getAdmin();
-      $("#loginTitle").textContent = admin ? "Login Admin" : "Buat Akun Admin Pertama";
-      $("#loginDesc").textContent = admin
+      const hasAnyAdmin = lanInfo.active ? (lanInfo.hasAdmin || !!admin) : !!admin;
+      $("#loginTitle").textContent = hasAnyAdmin ? "Login Admin" : "Buat Akun Admin Pertama";
+      $("#loginDesc").textContent = hasAnyAdmin
         ? "Masukkan username dan password administrator untuk membuka panel pengaturan."
         : "Belum ada akun admin. Buat username dan password pertama untuk mengelola tampilan masjid.";
-      $("#loginSubmit").textContent = admin ? "Masuk" : "Buat Akun & Masuk";
+      $("#loginSubmit").textContent = hasAnyAdmin ? "Masuk" : "Buat Akun & Masuk";
       $("#loginModal").hidden = false;
       setTimeout(() => $("#loginUser").focus(), 50);
     });
@@ -10857,6 +13027,52 @@
       const user = $("#loginUser").value.trim(), pass = $("#loginPass").value;
       if (!user || pass.length < 6) { toast("Username wajib diisi dan password minimal 6 karakter"); return; }
       const admin = getAdmin();
+      if (lanInfo.active) {
+        try {
+          if (!lanInfo.hasAdmin) {
+            if (admin) {
+              const curHash = await sha256(admin.salt + ":" + pass);
+              if (user !== admin.user || curHash !== admin.hash) { toast("Username atau password salah"); return; }
+            }
+            const r = await lanApi("./api/auth/setup", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ user, pass, clientId: LAN_CLIENT_ID })
+            });
+            if (!r.ok || !r.data || !r.data.token) {
+              toast((r.data && r.data.error) || "Gagal membuat akun admin server");
+              return;
+            }
+            lanInfo.hasAdmin = true;
+            setLanToken(r.data.token);
+            const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+            const hash = await sha256(salt + ":" + pass);
+            localStorage.setItem(ADMIN_KEY, JSON.stringify({ user: r.data.user || user, salt, hash }));
+            sessionStorage.setItem("damSession", "1");
+            $("#loginModal").hidden = true;
+            toast(admin ? "Akun admin terhubung ke server Wi-Fi / HP" : "Akun admin pertama dibuat");
+            openAdmin();
+            return;
+          }
+          const r = await lanApi("./api/auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user, pass, clientId: LAN_CLIENT_ID })
+          });
+          if (!r.ok || !r.data || !r.data.token) {
+            toast((r.data && r.data.error) || "Username atau password salah");
+            return;
+          }
+          setLanToken(r.data.token);
+          sessionStorage.setItem("damSession", "1");
+          $("#loginModal").hidden = true;
+          await lanPullState(true);
+          openAdmin();
+          return;
+        } catch (err) {
+          toast("Gagal menghubungi server lokal — gunakan login lokal");
+        }
+      }
       if (!admin) {
         const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
         const hash = await sha256(salt + ":" + pass);
@@ -10886,9 +13102,17 @@
       drawer.classList.add("open");
       setTimeout(updateNavArrows, 60);
       refreshSheetStatus();
+      lanRefreshInfo();
     }
-    function closeAdmin() { drawer.classList.remove("open"); }
+    function closeAdmin() {
+      closeQrZoom();
+      drawer.classList.remove("open");
+    }
     function logout() {
+      if (lanInfo.active && getLanToken()) {
+        lanApi("./api/auth/logout", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => { });
+      }
+      setLanToken("");
       sessionStorage.removeItem("damSession");
       adminSnapshot = null;
       closeAdmin(); toast("Anda telah keluar");
@@ -10906,17 +13130,30 @@
     $("#btnAdminSave").addEventListener("click", async () => {
       saveState(); applySettings(); buildSlides();
       adminSnapshot = null;
-      if (state.gasUrl) {
-        try {
-          await fetch(state.gasUrl, {
-            method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "save", data: state })
-          });
-          refreshSheetStatus();
-          toast("Tersimpan di browser & terkirim ke Google Sheets");
-        } catch (e) { toast("Tersimpan di browser, gagal mengirim ke Sheets"); }
-      } else toast("Pengaturan tersimpan");
+      closeQrZoom();
       closeAdmin();
+      const lanRes = await lanPushState();
+      if (lanRes.unauth) {
+        toast("Tersimpan di browser — login ulang agar tersinkron ke perangkat lain");
+      } else if (state.gasUrl) {
+        try {
+          const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+          const to = ctrl ? setTimeout(() => ctrl.abort(), 8000) : 0;
+          try {
+            await fetch(state.gasUrl, {
+              method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "save", data: state }),
+              signal: ctrl ? ctrl.signal : undefined
+            });
+          } finally { if (to) clearTimeout(to); }
+          refreshSheetStatus();
+          toast(lanRes.ok ? "Tersimpan & tersinkron ke Wi-Fi/HP + Google Sheets" : "Tersimpan di browser & terkirim ke Google Sheets");
+        } catch (e) { toast(lanRes.ok ? "Tersimpan & tersinkron ke Wi-Fi/HP (Sheets gagal)" : "Tersimpan di browser, gagal mengirim ke Sheets"); }
+      } else if (lanRes.ok) {
+        toast("Tersimpan & tersinkron ke semua perangkat di jaringan yang sama");
+      } else if (lanRes.error) {
+        toast("Tersimpan di browser — gagal kirim ke server lokal: " + lanRes.error);
+      } else toast("Pengaturan tersimpan");
     });
     $("#btnResetDefaults").addEventListener("click", () => {
       if (!confirm("Kembalikan semua pengaturan ke bawaan? Isi konten saat ini akan digantikan contoh bawaan.")) return;
@@ -10931,6 +13168,8 @@
     });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        const qm = $("#qrZoomModal");
+        if (qm && !qm.hidden) { closeQrZoom(); return; }
         if (drawer.classList.contains("open")) $("#btnAdminCancel").click();
         else closeAdmin();
         $("#loginModal").hidden = true;
@@ -11173,12 +13412,19 @@
       const svRng = $("#splitVerseDurRange"); if (svRng) svRng.value = Math.min(60, Math.max(5, Number(state.display.splitVerseDur) || 10));
       const svLbl = $("#splitVerseDurLabel"); if (svLbl) svLbl.textContent = (Math.max(5, Number(state.display.splitVerseDur) || 10)) + " detik";
       updateVideoDurUI();
+      updatePowerUI();
     }
     let buildTimer = null, fetchTimer = null;
     function onStateInput(path) {
       saveState();
       applySettings();
-      clearTimeout(buildTimer); buildTimer = setTimeout(() => buildSlides(), 500);
+      if (path === "power.keepAwake") {
+        if (state.power && state.power.keepAwake === false) releaseKeepAwake();
+        else ensureKeepAwake();
+      }
+      if (!path.startsWith("power.")) {
+        clearTimeout(buildTimer); buildTimer = setTimeout(() => buildSlides(), 500);
+      }
       if (path === "location.correction" || path.startsWith("location.corrections.") || path.startsWith("location.manual")) {
         refreshPrayerTimesLocal();
       }
@@ -11192,6 +13438,7 @@
         let v;
         if (t.type === "checkbox") v = t.checked;
         else if (t.dataset.set === "location.correction" || t.dataset.set.startsWith("location.corrections.")) v = parseInt(t.value, 10) || 0;
+        else if (/^power\.(on|off)[12]Offset$/.test(t.dataset.set)) v = clampPowerOffset(t.value);
         else if (t.type === "number" || t.step === "any") v = parseFloat(t.value || 0);
         else v = t.value;
         setPath(state, t.dataset.set, v);
@@ -11309,6 +13556,164 @@
       const vDurBtn = e.target.closest("[data-video-dur]");
       if (vDurBtn) {
         applyVideoDurPreset(vDurBtn.dataset.videoDur);
+        return;
+      }
+      const pPreset = e.target.closest("[data-power-preset]");
+      if (pPreset) {
+        const key = pPreset.dataset.powerPreset;
+        state.power = state.power || clone(DEFAULTS.power);
+        if (key === "subuh-isya") {
+          Object.assign(state.power, { scheduleEnabled: true, scheduleMode: "prayer", slot2Enabled: false, on1Ref: "Subuh", on1Dir: "sebelum", on1Offset: 30, off1Ref: "Isya", off1Dir: "sesudah", off1Offset: 45 });
+        } else if (key === "subuh-dzuhur-isya") {
+          Object.assign(state.power, { scheduleEnabled: true, scheduleMode: "prayer", slot2Enabled: true, on1Ref: "Subuh", on1Dir: "sebelum", on1Offset: 30, off1Ref: "Terbit", off1Dir: "sesudah", off1Offset: 30, on2Ref: "Dzuhur", on2Dir: "sebelum", on2Offset: 30, off2Ref: "Isya", off2Dir: "sesudah", off2Offset: 45 });
+        } else if (key === "dzuhur-isya") {
+          Object.assign(state.power, { scheduleEnabled: true, scheduleMode: "prayer", slot2Enabled: false, on1Ref: "Dzuhur", on1Dir: "sebelum", on1Offset: 30, off1Ref: "Isya", off1Dir: "sesudah", off1Offset: 45 });
+        } else if (key === "clock-default") {
+          Object.assign(state.power, { scheduleEnabled: true, scheduleMode: "clock", clockOn: "04:00", clockOff: "21:30" });
+        }
+        powerPreviewOff = false;
+        saveState(); fillScalars(); applyPowerState(new Date());
+        toast("Preset jadwal diterapkan: " + pPreset.textContent.trim());
+        return;
+      }
+      if (e.target.id === "btnPowerTestOff") {
+        powerPreviewOff = true;
+        closeAdmin();
+        applyPowerState(new Date());
+        revealPowerControls(5000);
+        toast("Mode Tes Layar OFF aktif — ketuk layar untuk keluar");
+        return;
+      }
+      if (e.target.id === "btnPowerWakeNow") {
+        powerPreviewOff = false;
+        const cur = evalPowerSchedule(new Date());
+        powerOverrideOn = !cur.scheduledOn;
+        powerOverrideStartedOff = !cur.scheduledOn;
+        applyPowerState(new Date());
+        toast("Layar dinyalakan sementara (Override)");
+        return;
+      }
+      if (e.target.id === "btnPowerAuto") {
+        powerPreviewOff = false;
+        powerOverrideOn = false;
+        powerOverrideStartedOff = false;
+        applyPowerState(new Date());
+        toast("Kembali mengikuti jadwal otomatis");
+        return;
+      }
+      const lanUse = e.target.closest("[data-lan-use-url]");
+      if (lanUse) {
+        saveLanCustomUrl(lanUse.dataset.lanUseUrl);
+        renderLanLinkQR();
+        toast("Barcode utama diarahkan ke link terpilih");
+        return;
+      }
+      if (e.target.id === "btnLanUrlAuto") {
+        saveLanCustomUrl("");
+        const inp = $("#lanCustomUrl");
+        if (inp) inp.blur();
+        renderLanLinkQR();
+        toast("Kembali memakai IP jaringan otomatis");
+        return;
+      }
+      if (e.target.id === "btnLanLinkCopy") {
+        const u = getLanPrimaryUrls(0, false).adminUrl;
+        if (!u) { toast("Belum ada link website"); return; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(() => toast("Link pengaturan tersalin")).catch(() => prompt("Salin link berikut:", u));
+        } else { prompt("Salin link berikut:", u); }
+        return;
+      }
+      if (e.target.id === "btnLanLinkOpen") {
+        const u = getLanPrimaryUrls(0, false).adminUrl;
+        if (!u) { toast("Belum ada link website"); return; }
+        window.open(u, "_blank", "noopener");
+        return;
+      }
+      if (e.target.id === "btnLanLinkZoom" || e.target.id === "btnLanLinkZoom2") {
+        openQrZoom("admin", 0, false);
+        return;
+      }
+      if (e.target.id === "btnLanBothZoomTop") {
+        openQrZoom("both", 0, false);
+        return;
+      }
+      if (e.target.id === "btnLanLinkDownload") {
+        const u = getLanPrimaryUrls(0, false).adminUrl;
+        if (!u) { toast("Belum ada link website"); return; }
+        qrDownloadPng(u, "qr-link-pengaturan-masjid.png", "Pengaturan Layar Masjid", u);
+        return;
+      }
+      const lanCopy = e.target.closest("[data-lan-copy]");
+      if (lanCopy) {
+        const u = lanCopy.dataset.lanCopy;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(() => toast("Link pengaturan tersalin")).catch(() => prompt("Salin link berikut:", u));
+        } else { prompt("Salin link berikut:", u); }
+        return;
+      }
+      const lanOpen = e.target.closest("[data-lan-open]");
+      if (lanOpen) {
+        window.open(lanOpen.dataset.lanOpen, "_blank", "noopener");
+        return;
+      }
+      if (e.target.id === "btnLanRefresh") {
+        lanRefreshInfo().then(ok => toast(ok ? "Status & IP jaringan diperbarui" : "Server lokal belum aktif"));
+        return;
+      }
+      if (e.target.id === "btnLanPushNow") {
+        saveState();
+        lanPushState().then(res => {
+          if (res.ok) toast("Pengaturan perangkat ini terkirim ke server");
+          else if (res.unauth) toast("Sesi berakhir — silakan login ulang");
+          else toast(res.error || "Gagal mengirim ke server");
+        });
+        return;
+      }
+      if (e.target.id === "btnLanPullNow") {
+        lanPullState(true).then(ok => toast(ok ? "Pengaturan terbaru dari server dimuat" : "Belum ada data baru di server"));
+        return;
+      }
+      const lanQrZoom = e.target.closest("[data-lan-qr-zoom]");
+      if (lanQrZoom) {
+        openQrZoom(lanQrZoom.dataset.lanQrZoom || "admin", Number(lanQrZoom.dataset.lanIdx) || 0, lanQrZoom.dataset.lanDetected === "1");
+        return;
+      }
+      const lanQrDl = e.target.closest("[data-lan-qr-dl]");
+      if (lanQrDl) {
+        const u = lanQrDl.dataset.lanQrDl;
+        qrDownloadPng(u, lanQrDl.dataset.lanDlName || "qr-pengaturan-masjid.png", "Pengaturan Layar Masjid", u);
+        return;
+      }
+      if (e.target.id === "btnLanWifiTogglePass") {
+        const inp = $("#lanWifiPass");
+        if (inp) {
+          const show = inp.type === "password";
+          inp.type = show ? "text" : "password";
+          e.target.textContent = show ? "Tutup" : "Lihat";
+        }
+        return;
+      }
+      if (e.target.id === "btnLanWifiZoom") {
+        openQrZoom("wifi", 0);
+        return;
+      }
+      if (e.target.id === "btnLanBothZoom") {
+        openQrZoom("both", 0);
+        return;
+      }
+      if (e.target.id === "btnLanWifiDownload") {
+        const wStr = buildWifiQrString(lanWifiCfg);
+        if (!wStr) { toast("Isi nama jaringan (SSID) terlebih dahulu"); return; }
+        qrDownloadPng(wStr, "qr-wifi-masjid.png", LAN_WIFI_LABELS[lanWifiCfg.mode] || "Wi-Fi Masjid", "SSID: " + lanWifiCfg.ssid.trim());
+        return;
+      }
+      if (e.target.id === "btnLanWifiClear") {
+        lanWifiCfg = { mode: lanWifiCfg.mode === "usb" ? "wifi" : lanWifiCfg.mode, ssid: "", pass: "", enc: "WPA", hidden: false };
+        saveLanWifi();
+        syncLanWifiInputs();
+        renderLanWifiQR();
+        toast("Data barcode Wi-Fi dihapus dari browser ini");
         return;
       }
       const spd = e.target.closest("[data-run-speed]");
@@ -11961,18 +14366,142 @@
       } catch (e) { toast("JSON tidak valid"); }
     });
 
+    /* ----- Wi-Fi barcode form & Zoom Modal bindings ----- */
+    (function bindLanQrControls() {
+      const onWifiChange = () => {
+        const m = $("#lanWifiMode"), s = $("#lanWifiSsid"), p = $("#lanWifiPass"), en = $("#lanWifiEnc"), h = $("#lanWifiHidden");
+        if (m) lanWifiCfg.mode = m.value;
+        if (s) lanWifiCfg.ssid = s.value;
+        if (p) lanWifiCfg.pass = p.value;
+        if (en) lanWifiCfg.enc = en.value;
+        if (h) lanWifiCfg.hidden = !!h.checked;
+        saveLanWifi();
+        renderLanWifiQR();
+      };
+      ["lanWifiMode", "lanWifiSsid", "lanWifiPass", "lanWifiEnc", "lanWifiHidden"].forEach(id => {
+        const el = $("#" + id);
+        if (el) {
+          el.addEventListener("input", onWifiChange);
+          el.addEventListener("change", onWifiChange);
+        }
+      });
+      const lanUrlInp = $("#lanCustomUrl");
+      if (lanUrlInp) {
+        const onUrlInput = () => {
+          saveLanCustomUrl(lanUrlInp.value);
+          renderLanLinkQR();
+        };
+        lanUrlInp.addEventListener("input", onUrlInput);
+        lanUrlInp.addEventListener("change", onUrlInput);
+      }
+      const lanLinkBox = $("#lanLinkQrBox");
+      if (lanLinkBox) {
+        lanLinkBox.style.cursor = "pointer";
+        lanLinkBox.title = "Klik untuk memperbesar barcode link website";
+        lanLinkBox.addEventListener("click", () => {
+          if (getLanPrimaryUrls(0, false).adminUrl) openQrZoom("admin", 0, false);
+        });
+      }
+      renderLanLinkQR();
+      syncLanWifiInputs();
+      renderLanWifiQR();
+
+      const modal = $("#qrZoomModal");
+      if (modal) {
+        modal.addEventListener("click", e => {
+          if (e.target === modal) { closeQrZoom(); return; }
+          const tab = e.target.closest("[data-qr-tab]");
+          if (tab) { qrZoomState.tab = tab.dataset.qrTab; renderQrZoom(); return; }
+        });
+      }
+      const closeBtn = $("#btnQrZoomClose");
+      if (closeBtn) closeBtn.addEventListener("click", closeQrZoom);
+      const printBtn = $("#btnQrZoomPrint");
+      if (printBtn) printBtn.addEventListener("click", () => {
+        document.body.classList.add("printing-qr");
+        const cleanup = () => document.body.classList.remove("printing-qr");
+        window.addEventListener("afterprint", cleanup, { once: true });
+        setTimeout(cleanup, 4000);
+        window.print();
+      });
+      const dlBtn = $("#btnQrZoomDownload");
+      if (dlBtn) dlBtn.addEventListener("click", () => {
+        const { adminUrl, displayUrl } = getLanPrimaryUrls(qrZoomState.idx, qrZoomState.useDetected);
+        const wStr = buildWifiQrString(lanWifiCfg);
+        if (qrZoomState.tab === "wifi" && wStr) {
+          qrDownloadPng(wStr, "qr-wifi-masjid.png", LAN_WIFI_LABELS[lanWifiCfg.mode] || "Wi-Fi Masjid", "SSID: " + lanWifiCfg.ssid.trim());
+        } else if (qrZoomState.tab === "display" && displayUrl) {
+          qrDownloadPng(displayUrl, "qr-layar-tv-masjid.png", "Layar TV Jadwal Sholat", displayUrl);
+        } else if (qrZoomState.tab === "admin" && adminUrl) {
+          qrDownloadPng(adminUrl, "qr-pengaturan-masjid.png", "Pengaturan Layar Masjid", adminUrl);
+        } else if (qrZoomState.tab === "both" && (wStr || adminUrl)) {
+          const cards = [];
+          if (adminUrl) cards.push({ step: "1. Buka & Edit Pengaturan", title: "Link Website (?admin=1)", sub: adminUrl, data: adminUrl });
+          if (wStr) cards.push({ step: "2. Opsional Sambung Wi-Fi", title: LAN_WIFI_LABELS[lanWifiCfg.mode] || "Wi-Fi", sub: "SSID: " + lanWifiCfg.ssid.trim(), data: wStr });
+          const cw = 420, gap = 36, padX = 40, topY = 92, botH = 74;
+          const out = document.createElement("canvas");
+          out.width = padX * 2 + cards.length * cw + (cards.length - 1) * gap;
+          out.height = topY + cw + botH;
+          const ctx = out.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, out.width, out.height);
+          cards.forEach((c, idx) => {
+            const x = padX + idx * (cw + gap);
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#1e3a5f"; ctx.font = "700 18px sans-serif";
+            ctx.fillText(c.step, x + cw / 2, 38);
+            ctx.fillStyle = "#0f172a"; ctx.font = "700 20px sans-serif";
+            ctx.fillText(c.title.slice(0, 32), x + cw / 2, 68);
+            const cv = qrRenderCanvas(c.data, cw, 4);
+            ctx.drawImage(cv, x + (cw - cv.width) / 2, topY + (cw - cv.height) / 2);
+            ctx.fillStyle = "#334155"; ctx.font = "600 14px monospace";
+            ctx.fillText(c.sub.length > 42 ? (c.sub.slice(0, 40) + "…") : c.sub, x + cw / 2, topY + cw + 34);
+          });
+          const a = document.createElement("a");
+          a.href = out.toDataURL("image/png");
+          a.download = "qr-wifi-dan-pengaturan-masjid.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          toast("2 Barcode PNG diunduh");
+        } else {
+          toast("Belum ada data barcode untuk diunduh");
+        }
+      });
+    })();
+
     /* ----- account ----- */
     $("#btnChangeAcc").addEventListener("click", async () => {
-      const admin = getAdmin(); if (!admin) { toast("Belum ada akun admin"); return; }
       const cur = $("#accPassCur").value;
-      const curHash = await sha256(admin.salt + ":" + cur);
-      if (curHash !== admin.hash) { toast("Password saat ini salah"); return; }
-      const newUser = $("#accUserNew").value.trim() || admin.user;
+      const newUser = $("#accUserNew").value.trim();
       const newPass = $("#accPassNew").value;
       if (newPass && newPass.length < 6) { toast("Password baru minimal 6 karakter"); return; }
+      if (lanInfo.active && lanInfo.hasAdmin) {
+        const r = await lanApi("./api/auth/change", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ curPass: cur, newUser, newPass })
+        });
+        if (!r.ok || !r.data || !r.data.ok) {
+          toast((r.data && r.data.error) || "Gagal memperbarui akun admin");
+          return;
+        }
+        if (r.data.token) setLanToken(r.data.token);
+        const finalUser = r.data.user || newUser;
+        const admin = getAdmin();
+        if (admin) {
+          let salt = admin.salt, hash = admin.hash;
+          if (newPass) { salt = Math.random().toString(36).slice(2) + Date.now().toString(36); hash = await sha256(salt + ":" + newPass); }
+          localStorage.setItem(ADMIN_KEY, JSON.stringify({ user: finalUser, salt, hash }));
+        }
+        $("#accPassNew").value = ""; $("#accPassCur").value = "";
+        toast("Akun administrator diperbarui (server & lokal)");
+        return;
+      }
+      const admin = getAdmin(); if (!admin) { toast("Belum ada akun admin"); return; }
+      const curHash = await sha256(admin.salt + ":" + cur);
+      if (curHash !== admin.hash) { toast("Password saat ini salah"); return; }
+      const finalUser = newUser || admin.user;
       let salt = admin.salt, hash = admin.hash;
       if (newPass) { salt = Math.random().toString(36).slice(2) + Date.now().toString(36); hash = await sha256(salt + ":" + newPass); }
-      localStorage.setItem(ADMIN_KEY, JSON.stringify({ user: newUser, salt, hash }));
+      localStorage.setItem(ADMIN_KEY, JSON.stringify({ user: finalUser, salt, hash }));
       $("#accPassNew").value = ""; $("#accPassCur").value = "";
       toast("Akun administrator diperbarui");
     });
@@ -12013,6 +14542,7 @@
     buildSlides();
     fitStage();
     ensureKeepAwake();
+    tryAutoFullscreen();
     (function startColonBlink() {
       const step = () => {
         const nowMs = Date.now();
@@ -12025,6 +14555,36 @@
     setInterval(tick, 1000);
     tick();
     (async () => {
+      const wantsAdmin = new URLSearchParams(location.search).get("admin") === "1";
+      const lanActive = await lanRefreshInfo();
+      if (lanActive && wantsAdmin) {
+        lanApi("./api/remote/ping", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ event: "scan", clientId: LAN_CLIENT_ID })
+        }).then(res => {
+          if (res.ok && res.data && res.data.remoteEvent && Number(res.data.remoteEvent.ts) > lastRemoteEventTs) {
+            lastRemoteEventTs = Number(res.data.remoteEvent.ts);
+          }
+        }).catch(() => { });
+      }
+      if (lanActive) {
+        await lanPullState(false);
+      }
+      if (/^https?:$/i.test(location.protocol)) {
+        const lanPollLoop = async () => {
+          const uiOpen = !!(drawer && drawer.classList.contains("open")) || !!($("#qrZoomModal") && !$("#qrZoomModal").hidden);
+          if (document.visibilityState === "visible") {
+            if (lanInfo.active) await lanPullState(false);
+            else await lanRefreshInfo();
+          }
+          setTimeout(lanPollLoop, lanInfo.active ? (uiOpen ? 1200 : 3000) : 6000);
+        };
+        setTimeout(lanPollLoop, lanInfo.active ? 1500 : 5000);
+      }
+      if (wantsAdmin) {
+        $("#btnAdmin").click();
+      }
       const changed = await tryRemote();
       if (changed) {
         fillScalars(); renderAdminLists();
